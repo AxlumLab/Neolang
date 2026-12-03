@@ -1,0 +1,2 @@
+import Neo.Compiler.Tests;
+fun bad() ParseNumber { return (text, out value) -> { if (text == "yes") { value = 1; } return true; }; }

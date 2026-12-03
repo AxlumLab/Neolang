@@ -1,0 +1,28 @@
+import System.IO;
+import System.Threading;
+import System.Threading.Tasks;
+fun pending(source : TaskCompletionSource<string>) Task<string> {
+    return source.Task;
+}
+fun readText(path : string, token : CancellationToken) Task<string> {
+    return File.ReadAllTextAsync(path, token);
+}
+
+async fun sum(first : Task<i32>, second : Task<i32>) Task<i32> {
+    val a = await first
+    val b = await second
+    return a + b
+}
+async fun finish(job : Task) Task {
+    await job
+}
+
+class Offset(val addend : i32) {
+    async fun add(pending : Task<i32>) Task<i32> {
+        val value = await pending
+        return value + addend
+    }
+}
+async fun failImmediately() Task<i32> {
+    throw new System.InvalidOperationException("before await")
+}

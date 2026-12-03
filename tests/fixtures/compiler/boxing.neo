@@ -1,0 +1,10 @@
+import System;
+fun boxInt(x : i32) object { return x; }
+fun comparable(x : i32) IComparable { return x; }
+fun sameValue(x : i32) bool { return Object.Equals(x, x); }
+fun unwrap(x : object) i32 { return cast<i32>(x); }
+fun pick(x : object) i32 { return 1; }
+fun pick(x : i64) i32 { return 2; }
+fun choose(x : i32) i32 { return pick(x); }
+fun boxOptional(x : Nullable<i32>) object { return x; }
+fun unwrapOptional(x : object) Nullable<i32> { return cast<Nullable<i32> >(x); }

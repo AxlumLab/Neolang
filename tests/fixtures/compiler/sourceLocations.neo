@@ -1,0 +1,10 @@
+import System;
+
+fun fail(value : i32) i32 {
+    var numerator = 42;
+    return numerator / value;
+}
+
+fun main() i32 {
+    return fail(0);
+}

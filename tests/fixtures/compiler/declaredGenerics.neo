@@ -1,0 +1,10 @@
+import System;
+module GenericTools;
+fun identity<T>(value : T) T { return value; }
+fun first<T>(items : T[]) T { return items[0]; }
+fun readInt(items : i32[]) i32 { return identity(first(items)); }
+fun readString(text : string) string { return identity<string>(text); }
+fun show<T>(value : T) string? { return value.ToString(); }
+fun close<T : IDisposable>(ref value : T) { value.Dispose(); }
+fun wrap<T>(value : T) object { return value; }
+fun viaGeneric<T>(value : T) T { return identity(value); }

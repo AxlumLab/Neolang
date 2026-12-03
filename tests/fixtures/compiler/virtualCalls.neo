@@ -1,0 +1,3 @@
+class Leaf : Base { final override fun score() i32 { return 7; } }
+class Base { virtual fun score() i32 { return 1; } }
+fun evaluate(value : Base) i32 { return value.score(); }

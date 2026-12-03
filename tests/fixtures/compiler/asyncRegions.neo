@@ -1,0 +1,45 @@
+import System.Collections.Generic
+import System.Threading.Tasks
+
+async fun visit(items : IEnumerable<Task<i32>>) Task<i32> {
+    foreach (val item in items) {
+        return await item
+    }
+    return 0
+}
+
+async fun guarded(gate : Task<i32>, trace : System.Action<i32>, handle : bool) Task<i32> {
+    try {
+        try {
+            return await gate
+        } finally {
+            trace(1)
+        }
+    } catch (err : System.InvalidOperationException) {
+        trace(2)
+        if (handle) { return 42 }
+        throw
+    } finally {
+        trace(3)
+    }
+}
+
+async fun usingBoth(first : System.IDisposable, second : System.IDisposable, gate : Task<i32>) Task<i32> {
+    with var saved = first
+    saved = second
+    with (val inner = second) { return await gate }
+}
+
+async fun collect(items : IEnumerable<Task<i32>>, initial : Task<i32>, last : Task<i32>) Task<i32> {
+    var total = await initial
+    foreach (val item in items) {
+        val n = await item
+        if (n < 0) { break }
+        total += n
+    }
+    return total + await last
+}
+
+async fun acquire(resource : Task<System.IDisposable>, value : Task<i32>) Task<i32> {
+    with (val acquired = await resource) { return await value }
+}

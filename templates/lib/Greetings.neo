@@ -1,0 +1,5 @@
+module Greetings;
+
+fun hello() string {
+    return "Hello from Neolang!";
+}

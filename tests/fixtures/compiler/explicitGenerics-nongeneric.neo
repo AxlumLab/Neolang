@@ -1,0 +1,2 @@
+fun plain() i32 { return 1; }
+fun bad() i32 { return plain<i32>(); }

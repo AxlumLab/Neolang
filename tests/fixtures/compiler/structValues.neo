@@ -1,0 +1,12 @@
+struct Position { var x : i32 = 3, var y : i32 = x + 1 }
+struct Particle { var position : Position }
+
+fun create() Position { return new Position() }
+fun copy(p : Position) Position {
+    var result = p
+    result.x += 5
+    return result
+}
+fun advance(ref p : Position) { p.x++ }
+fun move(items : Particle[]) { items[0].position.x += 7 }
+fun box(p : Position) object { return p }

@@ -1,0 +1,7 @@
+import System.Linq;
+fun invalid(values : i32[]) object {
+    return values.Select(x -> {
+        if (x > 0) { return "text"; }
+        return x;
+    });
+}

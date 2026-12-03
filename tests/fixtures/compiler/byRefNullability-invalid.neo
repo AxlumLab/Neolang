@@ -1,0 +1,6 @@
+import RefContracts
+fun cleared(ref slot : string) { clear(ref slot) }
+fun unassigned(out slot : string) { optional(out slot) }
+fun missing(ref slot : string?) i32 { return read(ref slot) }
+fun nested(items : string[]) { clearArray(ref items) }
+fun unsafeExplicit(ref slot : string) { keep<string?>(ref slot) }

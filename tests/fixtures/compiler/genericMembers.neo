@@ -1,0 +1,22 @@
+module Members;
+
+class Counter {
+    var calls : i32;
+    virtual fun record<T>(value : T) T {
+        this.calls += 1;
+        return value;
+    }
+    static fun first<T>(values : T[]) T { return values[0]; }
+    fun choose<T>(value : T) i32 { return 1; }
+    fun choose(value : i32) i32 { return 2; }
+}
+class DoubleCounter : Counter {
+    final override fun record<U>(value : U) U {
+        calls += 1;
+        return super.record(value);
+    }
+    fun viaThis(n : i32) i32 { return record<i32>(n); }
+}
+fun run(counter : Counter, values : i32[]) i32 {
+    return counter.record(Counter.first(values)) + counter.choose(0) + counter.choose<i32>(0);
+}

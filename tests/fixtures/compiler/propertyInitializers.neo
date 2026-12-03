@@ -1,0 +1,16 @@
+class Meter {
+    static var next : i32 = 1;
+    static prop seed : i32 = ++next
+    static val afterSeed : i32 = seed + 1;
+
+    var storage : i32 = afterSeed;
+    prop adjusted : i32 = storage + 1 { get -> field; set -> field = value * 10 }
+    val snapshot : i32 = adjusted;
+    prop serial : i32 = next++
+
+    fun read() i32 { return storage; }
+    protected virtual fun write(value : i32) { storage = value * 10; }
+}
+class Derived : Meter {
+    protected override fun write(value : i32) { }
+}

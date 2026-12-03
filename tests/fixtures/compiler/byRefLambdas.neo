@@ -1,0 +1,11 @@
+import Neo.Compiler.Tests;
+import System.Threading;
+fun update() UpdateNumber { return (ref value) -> Interlocked.Increment(ref value); }
+fun parse() ParseNumber { return (text, out value) -> i32.TryParse(text, out value); }
+fun choose() ParseNumber {
+    return (text, out value) -> {
+        if (text == "yes") { value = 1; return true; }
+        value = 0;
+        return false;
+    };
+}

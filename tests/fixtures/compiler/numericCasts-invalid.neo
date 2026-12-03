@@ -1,0 +1,1 @@
+fun bad(x : bool) i32 { return cast<i32>(x); }

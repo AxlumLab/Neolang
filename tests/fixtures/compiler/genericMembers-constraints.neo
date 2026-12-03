@@ -1,0 +1,3 @@
+import System;
+class Parent { virtual fun use<T : IDisposable>(value : T) T { return value; } }
+class Broken : Parent { override fun use<U>(value : U) U { return value; } }

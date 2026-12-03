@@ -1,0 +1,3 @@
+import System;
+fun duration(n : i32) TimeSpan { return new TimeSpan(n); }
+fun date(y : i32) DateTime { return new DateTime(y, 2, 1); }

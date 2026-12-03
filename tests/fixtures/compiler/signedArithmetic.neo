@@ -1,0 +1,9 @@
+fun Calculate(a : i32, b : i32) i32 {
+    var n = -a % 7;
+    n ^= ~b;
+    n <<= b;
+    n |= a >> b;
+    if (a <= b && a != b) { n &= 255; }
+    if (a >= b) { n *= 3; }
+    return n;
+}

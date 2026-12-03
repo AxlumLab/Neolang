@@ -1,0 +1,12 @@
+import System;
+fun handle(mode : i32, state : i32[]) i32 {
+    try {
+        if (mode == 1) throw new ArgumentException("argument");
+        if (mode == 2) throw new InvalidOperationException("operation");
+        return state[0];
+    } catch (e : ArgumentException) {
+        return e.Message.Length;
+    } finally {
+        state[0] += 1;
+    }
+}

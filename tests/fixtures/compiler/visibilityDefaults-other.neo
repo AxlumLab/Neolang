@@ -1,0 +1,5 @@
+module Visibility;
+private val seed : i32 = 8;
+private class Helper { fun read() i32 { return seed; } }
+private fun secret() i32 { return new Helper().read(); }
+fun other() i32 { return secret(); }

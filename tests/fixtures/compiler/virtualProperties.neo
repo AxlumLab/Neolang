@@ -1,0 +1,13 @@
+import System.IO;
+import System.Text;
+class Base {
+    virtual prop value : i32 = 1
+}
+class Child : Base {
+    final override prop value : i32 = 42
+}
+fun read(item : Base) i32 { return item.value; }
+class Writer : TextWriter {
+    override prop Encoding : Encoding -> encoding()
+    fun encoding() Encoding { return System::Text::Encoding.UTF8; }
+}

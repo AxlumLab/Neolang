@@ -1,0 +1,13 @@
+import System;
+import System.IO;
+module Factories;
+class Item { var value : i32 = 31; }
+fun make<T : new()>() T { return new T(); }
+fun forward<T : new()>() T { return make<T>(); }
+fun number() i32 { return make<i32>(); }
+fun read() i32 { return forward<Item>().value; }
+interface IFactory { open<T : IDisposable & new()>() : T; }
+class Factory : IFactory {
+    fun open<U : IDisposable & new()>() U { return new U(); }
+}
+fun stream(factory : IFactory) MemoryStream { return factory.open<MemoryStream>(); }

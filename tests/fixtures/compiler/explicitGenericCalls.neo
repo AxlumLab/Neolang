@@ -1,0 +1,11 @@
+import System.Linq;
+import System.Collections.Generic;
+fun empty() i32[] { return Enumerable.Empty<i32>().ToArray(); }
+fun nested() List<i32>[] { return Enumerable.Empty<List<i32>>().ToArray(); }
+fun wide() i64[] { return Enumerable.Repeat<i64>(7, 2).ToArray(); }
+fun select(values : string[]) i32[] { return values.Select<string,i32>(s -> s.Length).ToArray(); }
+fun shift(a : i32, b : i32) bool { return a < b >> 1; }
+fun optional(values : i32[]) string?[] {
+    return values.Select<i32,string?>(x -> null).ToArray<string?>();
+}
+fun repeatNull() string?[] { return Enumerable.Repeat<string?>(null, 2).ToArray<string?>(); }

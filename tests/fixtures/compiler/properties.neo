@@ -1,0 +1,9 @@
+class Meter {
+    prop count : i32
+    prop doubled : i32 { get -> readDouble(); set -> writeDouble(value) }
+    prop snapshot : i32 -> readDouble()
+    static prop instances : i32
+    fun readDouble() i32 { return count * 2; }
+    fun writeDouble(x : i32) { count = x / 2; }
+}
+fun edit(m : Meter) i32 { m.doubled += 4; Meter.instances++; return m.snapshot; }

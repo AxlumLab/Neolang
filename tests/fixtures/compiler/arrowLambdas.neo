@@ -1,0 +1,8 @@
+import System;
+import System.Collections.Generic;
+fun adder() Func<i32,i32,i64> { return (a, b) -> a + b; }
+fun mutate() Action<List<i32>> { return xs -> { xs[0]++; }; }
+fun answer() Func<i32> { return () -> 42; }
+fun apply(f : Func<i32,i32>) i32 { return f(21); }
+fun apply(f : Func<i32>) i32 { return f(); }
+fun run() i32 { return apply(x -> x * 2); }

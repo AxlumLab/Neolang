@@ -1,0 +1,2 @@
+import System.Threading.Tasks
+fun invalid(task : Task<i32>) i32 { return await task }

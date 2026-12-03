@@ -1,0 +1,4 @@
+interface First { prop(get) count : i32 }
+interface Second { prop(get) count : i32 }
+interface Both : First, Second {}
+fun read(item : Both) i32 { return item.count; }

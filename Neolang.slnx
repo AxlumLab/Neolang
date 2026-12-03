@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <ProjectType Name="Neolang" Extension=".neoproj" TypeId="95f1575b-eecc-4fb7-b7ac-4fd072ea484f" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Neo.Cli/Neo.Cli.csproj" />
+    <Project Path="src/Neo.Compiler/Neo.Compiler.csproj" />
+    <Project Path="src/Neo.LanguageServer/Neo.LanguageServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/clrInterop/">
+    <Project Path="tests/clrInterop/Contracts/Contracts.csproj" />
+    <Project Path="tests/clrInterop/Scripts/Scripts.neoproj" />
+    <Project Path="tests/clrInterop/Host/Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Neo.Compiler.Tests/Neo.Compiler.Tests.csproj" />
+  </Folder>
+</Solution>

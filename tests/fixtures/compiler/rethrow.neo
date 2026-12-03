@@ -1,0 +1,7 @@
+import System;
+fun origin(error : Exception) { throw error; }
+fun relay(error : Exception, state : i32[]) {
+    try { origin(error); }
+    catch { state[0] += 1; throw; }
+    finally { state[0] += 1; }
+}

@@ -1,0 +1,2 @@
+interface Contract { read() : i32; }
+class Missing : Contract {}

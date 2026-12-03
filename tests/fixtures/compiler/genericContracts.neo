@@ -1,0 +1,22 @@
+module Contracts;
+interface IBox<T> {
+    prop(get) value : T
+    echo(item : T) : T;
+}
+class IntBox(val value : i32) : IBox<i32> {
+    fun echo(item : i32) i32 { return item + value; }
+}
+interface IChild<U> : IBox<U> {}
+class ItemBox<T>(val value : T) : IChild<T> {
+    impl fun echo(item : T) T { return item; }
+}
+fun inspect(box : IBox<i32>) i32 { return box.echo(box.value); }
+fun inherited(box : IChild<string>) string { return box.echo(box.value); }
+fun local() i32 { return inspect(new IntBox(7)); }
+fun text() string { return inherited(new ItemBox<string>("ok")); }
+interface IPick<T> { pick<U>(first : T, other : U) : U; }
+class Picker : IPick<i32> {
+    fun pick<V>(first : i32, other : V) V { return other; }
+}
+fun pick(source : IPick<i32>) string { return source.pick<string>(3, "generic"); }
+fun picked() string { return pick(new Picker()); }

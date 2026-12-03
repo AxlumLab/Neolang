@@ -1,0 +1,4 @@
+class Item {
+    val count : i32;
+    ctor(other : Item) { other.count = 1; }
+}

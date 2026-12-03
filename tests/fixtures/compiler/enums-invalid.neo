@@ -1,0 +1,1 @@
+enum Invalid : u8 { last = 255, overflow }

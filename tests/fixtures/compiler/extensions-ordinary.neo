@@ -1,0 +1,2 @@
+import Neo.Compiler.Tests.ExtensionFixtures;
+fun bad(value : string) i32 { return value.Ordinary(); }

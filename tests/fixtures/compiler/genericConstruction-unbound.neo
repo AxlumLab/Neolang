@@ -1,0 +1,1 @@
+fun invalid<T>() T { return new T(); }

@@ -1,0 +1,13 @@
+// single line comment
+/* multi
+   line */
+fun testOps() {
+    var x = 0xFF;
+    var y = 3.14f;
+    x /= 2;
+    x <<= 1;
+    x >>= 1;
+    var c = 'z';
+    var s = "hello" " world";
+    var n = null;
+}

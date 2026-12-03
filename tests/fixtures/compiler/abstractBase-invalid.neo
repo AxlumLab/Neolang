@@ -1,0 +1,4 @@
+import System.Collections.Generic;
+class Incomplete : Comparer<i32> {
+    fun Compare(a : i32, b : i32) i32 { return 0; }
+}

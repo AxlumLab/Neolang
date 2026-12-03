@@ -1,0 +1,26 @@
+import System;
+import System.Collections.Generic;
+fun visit<S : IEnumerable<i32>>(items : S, divisor : i32) i32 {
+    foreach (val item in items) { return item / divisor; }
+    return -1;
+}
+fun first<T>(items : IEnumerable<T>, fallback : T) T {
+    foreach (val item in items) { return item; }
+    return fallback;
+}
+fun sum(items : ArraySegment<i32>) i32 {
+    var total = 0;
+    foreach (val item in items) { total += item; }
+    return total;
+}
+fun count<T>(items : IEnumerable<T>) i32 {
+    var n = 0;
+    foreach (val item in items) { n++; }
+    return n;
+}
+fun arrayCount(items : string[]) i32 { return count(items); }
+fun fromBound<T, S : IEnumerable<T>>(items : S, fallback : T) T {
+    foreach (val item in items) { return item; }
+    return fallback;
+}
+fun fromStrings(items : string[]) string { return fromBound(items, "empty"); }

@@ -1,0 +1,5 @@
+import System;
+fun Check(n : i32) string {
+    if (n == Int32.MaxValue) return String.Empty;
+    return Environment.NewLine;
+}

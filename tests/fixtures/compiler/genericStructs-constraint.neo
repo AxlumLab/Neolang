@@ -1,0 +1,2 @@
+import Pairs
+fun invalid(value : RefOnly<i32>) {}

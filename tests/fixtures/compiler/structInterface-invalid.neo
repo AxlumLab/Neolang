@@ -1,0 +1,2 @@
+interface IStep { step() : i32; }
+struct Missing : IStep {}

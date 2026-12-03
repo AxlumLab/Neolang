@@ -1,0 +1,22 @@
+import System
+import System.Threading.Tasks
+async fun read(task : Task<i32>, items : i32[]) Task<i32> { return items[await task] }
+
+async fun update(items : Func<i32[]>, index : Func<i32>, next : Func<Task<i32>>) Task<i32> {
+    return items()[index()] += await next()
+}
+
+async fun matrix(items : i32[,], row : Task<i32>, column : Task<i32>, value : Task<i32>) Task<i32> {
+    items[await row, await column] = await value
+    return items[1, 0]
+}
+
+async fun replace(items : System.Collections.Generic.List<i32>, index : Task<i32>, value : Task<i32>) Task<i32> {
+    items[await index] += await value
+    return items[0]
+}
+
+async fun truncate(buffer : System.Text.StringBuilder, gate : Task<i32>) Task<i32> {
+    buffer.Length -= await gate
+    return buffer.Length
+}

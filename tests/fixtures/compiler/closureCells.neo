@@ -1,0 +1,66 @@
+import System;
+import System.Linq;
+import System.Collections.Generic;
+module Closures;
+fun counters(seed : i32) Func<i32>[] {
+    var n = seed;
+    val step : Func<i32> = () -> ++n;
+    val read : Func<i32> = () -> n;
+    n += 2;
+    return [step, read];
+}
+fun steps(seed : i32) Func<i32,i32> {
+    return delta -> seed += delta;
+}
+fun nested(seed : i32) Func<i32,Func<i32>> {
+    return delta -> () -> seed += delta;
+}
+fun items(values : i32[]) List<Func<i32>> {
+    val callbacks = new List<Func<i32>>();
+    foreach (val item in values) { callbacks.Add(() -> item); }
+    return callbacks;
+}
+fun shifted(values : i32[], shift : i32) i32[] {
+    val query = values.Select(x -> x + shift);
+    shift++;
+    return query.ToArray();
+}
+
+class Counter(var count : i32) {
+    fun read() Func<i32> { return () -> this.count }
+    private fun current() i32 { return count }
+    fun step(delta : i32) Func<i32> {
+        return () -> {
+            count += delta
+            return current()
+        }
+    }
+    fun nestedReader() Func<Func<i32>> { return () -> () -> count }
+    fun shadow() Func<i32,i32> { return count -> count + 1 }
+}
+
+class CellBox<T>(var item : T) {
+    fun reader() Func<T> { return () -> item }
+    fun exchange() Func<T,T> {
+        return next -> {
+            val previous = this.item
+            this.item = next
+            return previous
+        }
+    }
+}
+fun remember<T>(initial : T) Func<T,T> {
+    return next -> {
+        val previous : T = initial
+        initial = next
+        return previous
+    }
+}
+
+fun deferredNew<T : new()>() Func<Func<T>> {
+    return () -> () -> new T()
+}
+
+fun repeatForEach<T>(items : T[], value : T) T[] {
+    return items.Select(item -> value).ToArray()
+}

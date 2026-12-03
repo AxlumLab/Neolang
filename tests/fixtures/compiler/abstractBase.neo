@@ -1,0 +1,9 @@
+import System.Collections.Generic;
+class ReverseOrder : Comparer<i32> {
+    override fun Compare(a : i32, b : i32) i32 { return b.CompareTo(a); }
+}
+class AlsoReverse : ReverseOrder {}
+fun order(a : i32, b : i32) i32 {
+    var cmp : Comparer<i32> = new AlsoReverse();
+    return cmp.Compare(a, b);
+}

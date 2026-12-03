@@ -1,0 +1,1 @@
+import System; fun bad(n : f64) TimeSpan { return new TimeSpan(n); }

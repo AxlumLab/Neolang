@@ -1,0 +1,6 @@
+import System;
+
+fun main() i32 {
+    Console.WriteLine("Hello from Neolang!");
+    return 0;
+}

@@ -1,0 +1,23 @@
+import System
+import System.Threading.Tasks
+interface IStep { step() : i32; }
+struct Counter : IStep, IDisposable {
+    static var disposalCount : i32
+    var n : i32
+    private fun increment() { n++ }
+    fun step() i32 { increment(); return n }
+    impl fun Dispose() { n = 0; disposalCount++ }
+    async fun delayed(gate : Task) Task<i32> {
+        await gate
+        return step()
+    }
+    fun echo<T>(value : T) T { return value }
+}
+fun advance(ref value : Counter) i32 { return value.step() }
+fun element(items : Counter[]) i32 { return items[0].step() }
+fun boxed(value : Counter) IStep { return value }
+fun generic(value : Counter) i32 { return value.echo<i32>(17) }
+
+fun constrained<T : struct & IStep>(ref value : T) i32 { return value.step() }
+fun runConstrained(ref value : Counter) i32 { return constrained<Counter>(ref value) }
+fun release(value : Counter) { with value; }

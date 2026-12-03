@@ -1,0 +1,5 @@
+import System;
+fun pick(n : f64) i32 { return 1; }
+fun pick(n : i64) i32 { return 2; }
+fun choose() i32 { return pick(1); }
+fun root() f64 { return Math.Sqrt(9); }

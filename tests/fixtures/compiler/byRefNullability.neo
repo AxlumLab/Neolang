@@ -1,0 +1,16 @@
+module RefContracts
+fun clear(ref slot : string?) { slot = null }
+fun fill(out slot : string) { slot = "ready" }
+fun read(ref slot : string) i32 { return slot.Length }
+fun optional(out slot : string?) { slot = null }
+fun clearArray(ref items : string?[]) { items[0] = null }
+fun forward(ref slot : string?) { clear(ref slot) }
+fun length() i32 {
+    var slot : string? = null
+    fill(out slot)
+    if (slot == null) { return 0 }
+    return slot.Length
+}
+fun keep<T>(ref slot : T) { }
+fun genericNullable(ref slot : string?) { keep<string?>(ref slot) }
+fun inferred(ref slot : string?) { keep(ref slot) }

@@ -1,0 +1,2 @@
+interface IFactory { make<T : new()>() : T; }
+class Broken : IFactory { fun make<U>() U { throw new System::Exception(); } }

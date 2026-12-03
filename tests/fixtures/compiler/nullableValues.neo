@@ -1,0 +1,6 @@
+import System.Collections.Generic;
+fun maybe(flag : bool, number : i32) i64? { return flag ? number : null; }
+fun present(x : i32?) bool { return x != null; }
+fun missing(x : i32?) bool { return null == x; }
+fun values() i32?[] { return [1, null]; }
+fun items(x : List<i32?>) List<i32?> { return x; }

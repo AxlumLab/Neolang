@@ -1,0 +1,1 @@
+fun bad(flag : bool, out value : i32) { if (flag) { value = 42; } }

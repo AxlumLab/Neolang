@@ -1,0 +1,21 @@
+import System.Collections.Generic;
+import Containers;
+module Collections;
+fun boxes<T>(value : T) List<Box<T>> {
+    val items = new List<Box<T>>();
+    items.Add(new Box<T>(value));
+    return items;
+}
+fun first(items : List<Box<i32>>) i32 { return items[0].value; }
+fun run() i32 { return first(boxes(42)); }
+fun total(items : List<Box<i32>>) i32 {
+    var result = items.Count;
+    foreach (val box in items) { result += box.value; }
+    return result;
+}
+fun roundTrip() i32 { return total(boxes(41)); }
+fun lookup() i32 {
+    val map = new Dictionary<string, Box<i32>>();
+    map["key"] = new Box<i32>(7);
+    return map["key"].read();
+}

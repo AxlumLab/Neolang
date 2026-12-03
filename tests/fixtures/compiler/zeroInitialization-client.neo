@@ -1,0 +1,2 @@
+fun entriesFromDll(n : i32) Entry[] { return new Entry[n] }
+fun optionalFromDll(n : i32) Optional[] { return new Optional[n] }

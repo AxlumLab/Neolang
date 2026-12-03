@@ -1,0 +1,24 @@
+import System;
+
+class Record {
+    val first : string = "a";
+    val second : string = first;
+    val name : string;
+    prop label : string
+    ctor(flag : bool) {
+        try {
+            if (flag) {
+                name = "ok";
+                return;
+            }
+            throw new Exception("stop");
+        } finally {
+            label = second;
+        }
+    }
+    ctor(text : string) {
+        if (text.Length == 0) { throw new Exception("empty"); }
+        name = text;
+        label = name;
+    }
+}

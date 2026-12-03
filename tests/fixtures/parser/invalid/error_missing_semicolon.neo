@@ -1,0 +1,12 @@
+import System
+
+fun missingSemicolonInBlock() {
+    Console.WriteLine("hello")
+    var a : i32 = 10 a += 1
+}
+
+class MissingSemicolonInMethod {
+    fun test() {
+        Console.WriteLine("world")
+    }
+}

@@ -1,0 +1,9 @@
+module OptionalValues;
+fun empty<T : struct>() T? { return null; }
+fun wrap<T : struct>(value : T) T? { return value; }
+fun missing<T : struct>(value : T?) bool { return value == null; }
+fun run() bool { return missing<i32>(empty<i32>()); }
+fun forward<T : struct>(value : T?) T? { return wrap<T>(value.GetValueOrDefault()); }
+fun second<A, B : struct>(value : B) B? { return value; }
+interface IMaybe { read<T : struct>(value : T?) : T?; }
+class Maybe : IMaybe { fun read<U : struct>(value : U?) U? { return value; } }

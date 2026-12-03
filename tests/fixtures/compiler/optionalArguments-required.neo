@@ -1,0 +1,2 @@
+import Neo.Compiler.Tests;
+fun bad() i32 { return OptionalFixture.Required(); }

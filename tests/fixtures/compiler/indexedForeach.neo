@@ -1,0 +1,30 @@
+import System;
+fun sum(items : ReadOnlySpan<i32>) i32 {
+    var total = 0;
+    foreach (val item in items) {
+        if (item < 0) { continue; }
+        if (item == 0) { break; }
+        total += item;
+    }
+    return total;
+}
+fun changed(items : Span<i32>) i32 {
+    var total = 0;
+    foreach (var item in items) {
+        items[1] = 10;
+        item++;
+        total += item;
+    }
+    return total;
+}
+fun source(items : i32[], calls : i32[]) i32[] { calls[0]++; return items; }
+fun arraySum(items : i32[], calls : i32[]) i32 {
+    var total = 0;
+    foreach (val item in source(items, calls)) { total += item; }
+    return total;
+}
+fun textLength(text : string) i32 {
+    var n = 0;
+    foreach (val ch in text) { n++; }
+    return n;
+}

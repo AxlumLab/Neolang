@@ -1,0 +1,10 @@
+import System.Collections.Generic;
+fun Build() Dictionary<string,List<i32>> {
+    var numbers = new List<i32>();
+    numbers.Add(40);
+    numbers.Add(numbers[0]);
+    numbers[1] += numbers.Count;
+    var table = new Dictionary<string,List<i32>>();
+    table.Add("values", numbers);
+    return table;
+}

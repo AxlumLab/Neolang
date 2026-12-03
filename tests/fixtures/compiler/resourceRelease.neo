@@ -1,0 +1,13 @@
+import System;
+fun run(first : IDisposable, second : IDisposable, divisor : i32) i32 {
+    with var saved = first;
+    saved = second;
+    with (val inner = second) { return 8 / divisor; }
+}
+fun loop(item : IDisposable) {
+    for (var n = 0; n < 4; n++) {
+        with item;
+        if (n == 0) continue;
+        break;
+    }
+}

@@ -1,0 +1,4 @@
+module counters;
+internal val seed : i32 = 40;
+val start : i32 = seed + 1;
+var count : i32 = start;

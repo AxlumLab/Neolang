@@ -1,0 +1,5 @@
+import Lib;
+module App;
+class Worker {
+    fun Compute(x : i32) i32 { return Offset(Twice(x)); }
+}

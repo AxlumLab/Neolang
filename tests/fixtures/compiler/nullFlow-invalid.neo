@@ -1,0 +1,19 @@
+import System;
+fun consume(value : string) i32 { return value.Length; }
+fun size(value : string?) i32 { return value.Length; }
+fun pass(value : string?) i32 { return consume(value); }
+fun echo(value : string?) string { return value; }
+fun maybe() string? { return null; }
+fun inferred() i32 { val value = maybe(); return value.Length; }
+fun replaced(value : string?) i32 {
+    if (value == null) { return 0; }
+    value = null;
+    return value.Length;
+}
+fun join(flag : bool, value : string?) i32 {
+    if (flag) {
+        if (value == null) { return 0; }
+    }
+    return value.Length;
+}
+fun envSize() i32 { return Environment.GetEnvironmentVariable("NEO_TEST").Length; }

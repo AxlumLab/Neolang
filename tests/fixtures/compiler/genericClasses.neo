@@ -1,0 +1,8 @@
+module Containers;
+class Box<T>(var value : T) {
+    fun read() T { return value; }
+    fun choose<U>(other : U) U { return other; }
+}
+class Factory<T : class & new()> {
+    fun create() T { return new T(); }
+}

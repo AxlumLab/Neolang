@@ -1,0 +1,2 @@
+import System.Linq;
+fun bad() i32[] { return Enumerable.ToArray(Enumerable.Empty()); }

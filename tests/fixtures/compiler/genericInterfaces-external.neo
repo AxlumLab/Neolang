@@ -1,0 +1,6 @@
+import Neo.Compiler.Tests;
+import System;
+class ExternalMapper : IGenericMapper {
+    fun Echo<U>(value : U) U { return value; }
+    impl fun Close<U : IDisposable>(ref item : U) { item.Dispose(); }
+}

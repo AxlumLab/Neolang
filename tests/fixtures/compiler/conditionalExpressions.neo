@@ -1,0 +1,5 @@
+fun choose(flag : bool, counts : i32[]) i64 {
+    var value = flag ? counts[0]++ : 12L;
+    return value;
+}
+fun rows(flag : bool) i64[] { return flag ? [] : [1, 2]; }

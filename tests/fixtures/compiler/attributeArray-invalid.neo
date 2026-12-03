@@ -1,0 +1,3 @@
+import Neo.Compiler.Tests;
+[Schema(typeof(i32), ["valid", 42])]
+class Bad {}

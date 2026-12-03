@@ -1,0 +1,13 @@
+fun Run(items : i32[]) i32 {
+    var sum = 0;
+    foreach (val limit in items) {
+        for (i : i32 = 0; i < limit; i++) {
+            if (i == 1) { continue; }
+            if (i == 4) { break; }
+            sum += i;
+        }
+    }
+    var n = 2;
+    while (n > 0) { sum += n--; }
+    return sum;
+}

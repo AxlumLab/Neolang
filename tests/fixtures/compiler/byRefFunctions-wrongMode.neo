@@ -1,0 +1,2 @@
+fun take(out value : i32) { value = 1; }
+fun bad(ref value : i32) { take(ref value); }

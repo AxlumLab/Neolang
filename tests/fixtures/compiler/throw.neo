@@ -1,0 +1,5 @@
+import System;
+fun fail(resource : IDisposable, error : ArgumentException) i32 {
+    with resource;
+    throw error;
+}

@@ -1,0 +1,5 @@
+import System.Runtime.CompilerServices;
+class ReadOnlyBox : IStrongBox {
+    prop Value : object -> read()
+    fun read() object { return "value"; }
+}

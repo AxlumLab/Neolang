@@ -1,0 +1,16 @@
+import System;
+fun amount(value : i64 = -7, other : i32 = 10) i64 { return value + other; }
+fun label(text : string = "neo") string { return text; }
+fun absent(text : string? = null) string? { return text; }
+fun day(value : DayOfWeek = DayOfWeek.Friday) DayOfWeek { return value; }
+fun run() i64 { return amount() + amount(1); }
+fun price(value : Decimal = -12.50L) Decimal { return value; }
+fun number(value : i32? = 9) i32? { return value; }
+class Counter {
+    fun add(value : i32 = 41) i32 { return value + 1; }
+}
+fun priceFromNeo() Decimal { return price(); }
+fun count() i32 { return new Counter().add(); }
+enum Mode : i16 { first, second }
+fun mode(value : Mode = Mode.second) Mode { return value; }
+fun localEnum() bool { return mode() == Mode.second; }

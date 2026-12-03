@@ -1,0 +1,4 @@
+import System;
+class Invalid : IDisposable {
+    static fun Dispose() {}
+}

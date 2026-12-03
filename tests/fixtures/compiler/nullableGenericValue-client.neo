@@ -1,0 +1,3 @@
+import OptionalValues;
+fun run() bool { return missing(empty<i32>()); }
+fun pass<T : struct>(value : T) T? { return wrap<T>(value); }

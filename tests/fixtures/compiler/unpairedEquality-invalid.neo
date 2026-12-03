@@ -1,0 +1,3 @@
+struct Key {
+    static fun ==(a : Key, b : Key) bool { return true }
+}

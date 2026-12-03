@@ -1,0 +1,13 @@
+import Neo.Compiler.Tests;
+import System.IO;
+import System.Threading.Tasks;
+fun lines(path : string) Task<string[]> { return File.ReadAllLinesAsync(path); }
+fun instance() i32 { return new OptionalFixture().Add(); }
+fun label() string { return OptionalFixture.Label(); }
+fun overridden() string { return OptionalFixture.Label("new"); }
+fun price() System.Decimal { return OptionalFixture.Price(); }
+fun ticks() i64 { return OptionalFixture.Stamp().Ticks; }
+fun zero() i32 { return OptionalFixture.Echo<i32>(); }
+fun absent() string? { return OptionalFixture.Echo<string?>(); }
+fun exact() i32 { return OptionalFixture.Pick(1); }
+fun extended(value : i32) i32 { return value.Plus(); }

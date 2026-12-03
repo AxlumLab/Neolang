@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <NeoCompilerPath>$(MSBuildThisFileDirectory)../tools/net10.0/Neo.Cli.dll</NeoCompilerPath>
+  </PropertyGroup>
+  <Import Project="Neolang.props" />
+</Project>

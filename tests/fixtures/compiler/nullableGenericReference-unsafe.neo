@@ -1,0 +1,5 @@
+import Optional;
+fun unsafeResult() string { return empty<string>(); }
+fun unguarded() string { return maybe<string>(null) }
+fun unwrap<T>(value : T?) T { return value }
+fun inferred(value : string?) string { return preserve(value) }

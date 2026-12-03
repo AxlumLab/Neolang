@@ -1,0 +1,1 @@
+fun bad() { throw 42; }

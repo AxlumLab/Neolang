@@ -1,0 +1,16 @@
+import System.Threading;
+import System.Drawing;
+fun present(x : i32?) bool { return x.HasValue; }
+fun fallback(x : i32?) i32 { return x.GetValueOrDefault(-1); }
+fun advance(items : SpinWait[], index : i32[]) i32 {
+    items[index[0]++].SpinOnce();
+    return items[0].Count;
+}
+fun advanceMatrix(items : SpinWait[,]) { items[0, 0].SpinOnce(); }
+fun typeName(x : i32) string { return x.GetType().Name; }
+fun move(points : Point[], index : i32[]) { points[index[0]++].X += 4; }
+fun readOnlyCount(x : SpinWait) i32 {
+    val copy = x;
+    copy.SpinOnce();
+    return copy.Count;
+}

@@ -1,0 +1,4 @@
+class Invalid {
+    prop score : i32 -> read()
+    fun read() bool { return true; }
+}

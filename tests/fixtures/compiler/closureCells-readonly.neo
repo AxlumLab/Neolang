@@ -1,0 +1,5 @@
+import System;
+fun invalid() Action {
+    val value = 42;
+    return () -> { value++; };
+}

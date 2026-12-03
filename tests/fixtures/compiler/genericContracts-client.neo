@@ -1,0 +1,5 @@
+import Contracts;
+fun run() i32 {
+    val box : IBox<i32> = new IntBox(21);
+    return box.echo(box.value);
+}

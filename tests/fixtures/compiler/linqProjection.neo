@@ -1,0 +1,16 @@
+import System.Linq;
+fun lengths(values : string[]) i32[] { return values.Select(s -> s.Length).ToArray(); }
+fun indexed(values : string[]) i32[] { return values.Select((s, i) -> s.Length + i).ToArray(); }
+fun block(values : string[]) i64[] {
+    return values.Select(s -> {
+        val n = s.Length;
+        if (n > 0) { return cast<i64>(n); }
+        return 0;
+    }).ToArray();
+}
+fun flatten(rows : i32[][]) i32[] { return rows.SelectMany(row -> row).ToArray(); }
+var calls : i32 = 0;
+fun measure(value : string) i32 { calls++; return value.Length; }
+fun lazyLengths(values : string[]) System.Collections.Generic.IEnumerable<i32> {
+    return values.Select(s -> measure(s));
+}

@@ -1,0 +1,2 @@
+module Visibility;
+fun invalid() i32 { return secret(); }

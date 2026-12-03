@@ -1,0 +1,8 @@
+import Neo.Compiler.Tests;
+import System;
+class ExternalChild : GenericMemberBase {
+    override fun Keep<U : IDisposable>(value : U) U {
+        value.Dispose();
+        return value;
+    }
+}

@@ -1,0 +1,4 @@
+import System.Linq;
+fun required() object { return Enumerable.Repeat<string>(null, 1); }
+fun projection(values : i32[]) object { return values.Select<i32,string>(x -> null); }
+fun unsafeLength(values : string?[]) i32 { return Enumerable.First<string?>(values).Length; }

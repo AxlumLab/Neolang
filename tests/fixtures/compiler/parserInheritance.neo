@@ -1,0 +1,13 @@
+[Serializable]
+class Child : BaseA, BaseB, IRunnable {
+    prop Value : i32 { get -> getVal(); set -> setVal(value) }
+    ctor(v : i32) : BaseA(v) {
+        return;
+    }
+    dtor() {
+        return;
+    }
+    override fun run<T : BaseA>(item : T) T {
+        return item;
+    }
+}

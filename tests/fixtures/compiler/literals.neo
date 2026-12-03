@@ -1,0 +1,7 @@
+import System;
+fun Root() f64 { return Math.Sqrt(2.25); }
+fun SingleRoot() f32 { return MathF.Sqrt(6.25f); }
+fun Digit() bool { return Char.IsDigit('7'); }
+fun Wide() u64 { return 1UL; }
+fun AllBits() u64 { return 18446744073709551615ULL; }
+fun Money() Decimal { return 123456789.012345678901L; }

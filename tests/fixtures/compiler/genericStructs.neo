@@ -1,0 +1,24 @@
+module Pairs
+import System.Threading.Tasks
+struct Pair<T> {
+    var first : T
+    prop second : T
+    ctor(a : T, b : T) { first = a; second = b }
+    fun replace(value : T) T { val old = second; second = value; return old }
+    fun choose<U>(value : U) U { return value }
+    async fun later(gate : Task) Task<T> { await gate; return second }
+}
+fun create() Pair<string> { return new Pair<string>("a", "b") }
+fun update(ref pair : Pair<i32>) i32 { pair.first++; return pair.replace(9) }
+fun choose(pair : Pair<i32>) i32 { return pair.choose<i32>(13) }
+fun empty(n : i32) Pair<i32>[] { return new Pair<i32>[n] }
+struct RefOnly<T : class> { prop item : T? }
+fun pristine() Pair<i32> { return new Pair<i32>() }
+fun optional(n : i32) Pair<string?>[] { return new Pair<string?>[n] }
+fun blanks() Pair<string?> {
+    var p = new Pair<string?>(null, null)
+    p.first = null
+    p.second = null
+    p.replace(null)
+    return p
+}

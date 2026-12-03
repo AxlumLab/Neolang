@@ -1,0 +1,7 @@
+import System.Collections.Generic;
+fun clear(items : Dictionary<i32,string?[]>) string? {
+    items[0][0] = null;
+    return items[0][0];
+}
+fun shapes(items : List<string?[]?[,]>) List<string?[]?[,]> { return items; }
+fun numbers(items : List<i32?[,]>) List<i32?[,]> { return items; }

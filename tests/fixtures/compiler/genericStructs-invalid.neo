@@ -1,0 +1,4 @@
+import Pairs
+fun unsafe(n : i32) Pair<string>[] { return new Pair<string>[n] }
+fun missing() Pair<string> { return new Pair<string>() }
+fun unsafeResult(pair : Pair<string?>) string { return pair.replace(null) }

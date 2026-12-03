@@ -1,0 +1,15 @@
+import System;
+fun identity(a : object, b : object) bool { return a == b; }
+fun content(a : string, b : string) bool { return a == b; }
+fun present(a : string) bool { return null != a; }
+fun sameDate(a : DateTime, b : DateTime) bool { return a == b; }
+
+struct Tagged<T> {
+    var code : i32
+    ctor(n : i32) { code = n }
+    static fun ==(a : Tagged<T>, b : Tagged<T>) bool { return a.code == b.code }
+    static fun !=(a : Tagged<T>, b : Tagged<T>) bool { return a.code != b.code }
+}
+fun taggedEqual(a : i32, b : i32) bool {
+    return new Tagged<string>(a) == new Tagged<string>(b)
+}

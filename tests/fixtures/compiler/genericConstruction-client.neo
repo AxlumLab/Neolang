@@ -1,0 +1,3 @@
+import Factories;
+import System.IO;
+fun create() MemoryStream { return make<MemoryStream>(); }

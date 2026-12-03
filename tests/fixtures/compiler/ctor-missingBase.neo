@@ -1,0 +1,2 @@
+class Parent { protected ctor(n : i32) {} }
+class Child : Parent {}

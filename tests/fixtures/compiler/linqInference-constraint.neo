@@ -1,0 +1,2 @@
+import System;
+fun invalid(value : i32) string? { return Enum.GetName(value); }

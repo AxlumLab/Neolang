@@ -1,0 +1,12 @@
+{
+  "author": "Neolang",
+  "identity": "Neolang.Templates.Library",
+  "name": "Neolang Library",
+  "shortName": "neolib",
+  "sourceName": "NeoProject",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "Neolang",
+    "type": "project"
+  }
+}

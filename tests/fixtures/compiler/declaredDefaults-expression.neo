@@ -1,0 +1,2 @@
+fun source() i32 { return 1; }
+fun bad(value : i32 = source()) {}

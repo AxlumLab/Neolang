@@ -1,0 +1,34 @@
+import System.Linq;
+import System.Collections.Generic;
+fun positive(values : i32[]) i32[] {
+    return Enumerable.ToArray(Enumerable.Where(values, x -> x > 0));
+}
+fun first(values : List<string>) string { return Enumerable.First(values); }
+fun repeat(value : i32) i32[] { return Enumerable.ToArray(Enumerable.Repeat(value, 3)); }
+fun project(values : i32[], selector : System.Func<i32,string>) string[] {
+    return Enumerable.ToArray(Enumerable.Select(values, selector));
+}
+fun enumName(day : System.DayOfWeek) string? { return System::Enum.GetName(day); }
+fun convert(values : List<i32>, converter : System.Converter<i32,string>) List<string> {
+    return values.ConvertAll(converter);
+}
+
+class Item(val score : i32) {}
+fun scores(items : Item[]) i32[] {
+    return items.Where(x -> x.score > 0).Select(x -> x.score).ToArray()
+}
+fun paired(items : Item[]) i32[] {
+    return items.Join(items, left -> left.score, right -> right.score, (a, b) -> a.score + b.score).ToArray()
+}
+
+fun choose(left : System.Func<Item,i32>, right : System.Func<Item,string>) i32 { return 1 }
+fun choose(left : System.Func<Item,i32>, right : System.Func<Item,i32>) i32 { return 2 }
+fun chooseByResult() i32 { return choose(a -> a.score, b -> b.score) }
+
+fun selectedItems(items : List<Item>) Item[] {
+    return items.Select(item -> item).ToArray()
+}
+
+fun precision(f : System.Func<Item,i64>) i32 { return 64 }
+fun precision(f : System.Func<Item,i32>) i32 { return 32 }
+fun exactScore() i32 { return precision(x -> x.score) }

@@ -1,0 +1,8 @@
+import System.Collections.Generic;
+fun Sum(items : IEnumerable<i32>) i32 {
+    var counts = new Dictionary<i32,i32>();
+    foreach (val item in items) { counts[item] = item; }
+    var total = 0;
+    foreach (val key in counts.Keys) { total += counts[key]; }
+    return total;
+}

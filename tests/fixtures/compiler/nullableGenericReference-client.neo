@@ -1,0 +1,4 @@
+import Optional;
+fun fallback() string { return choose<string>(empty<string>(), "client"); }
+fun text() string? { return maybe<string>(null) }
+fun number() i32 { return maybe<i32>(42) }

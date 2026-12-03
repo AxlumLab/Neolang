@@ -1,0 +1,5 @@
+import System.Drawing;
+import System.Threading;
+fun invalid(points : Point[]) i32 {
+    return Interlocked.Increment(ref points[0].X);
+}

@@ -1,0 +1,15 @@
+import System;
+import System.Threading;
+class Counter {
+    var count : i32 = 0;
+    fun advance() i32 { return Interlocked.Increment(ref count); }
+}
+fun arrayValue(values : i32[], indices : i32[]) i32 {
+    return Interlocked.Add(ref values[indices[0]++], 5);
+}
+fun matrixValue(values : i32[,], text : string) bool {
+    return i32.TryParse(text, out values[1, 0]);
+}
+fun pairValue(values : ValueTuple<i32,i32>[]) i32 {
+    return Interlocked.Increment(ref values[0].Item2);
+}

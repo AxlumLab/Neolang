@@ -1,0 +1,12 @@
+import System.Collections.ObjectModel;
+import System.IO;
+class Numbers : Collection<i32> {
+    fun append(n : i32) i32 { Add(n); return Count; }
+    fun reset() { ClearItems(); }
+}
+class MoreNumbers : Numbers {}
+fun first(items : MoreNumbers) i32 { items[0] += 1; return items[0]; }
+class Cursor : MemoryStream {
+    override fun ReadByte() i32 { return 42; }
+}
+fun read(cursor : MemoryStream) i32 { return cursor.ReadByte(); }

@@ -1,0 +1,3 @@
+import System;
+final class Plain {}
+fun invalid(value : Plain) IDisposable { return cast<IDisposable>(value); }

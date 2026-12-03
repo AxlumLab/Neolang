@@ -1,0 +1,3 @@
+fun rows() i32[][] { return [[1, 2], [], [3]]; }
+fun matrix(input : i32[,]) i32[,] { return input; }
+fun mixed(input : i32[][,]) i32[][,] { return input; }

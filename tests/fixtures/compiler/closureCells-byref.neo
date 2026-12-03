@@ -1,0 +1,2 @@
+import System;
+fun invalid(ref value : i32) Func<i32> { return () -> value; }

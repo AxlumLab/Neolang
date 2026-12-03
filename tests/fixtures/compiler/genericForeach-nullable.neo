@@ -1,0 +1,5 @@
+import System.Collections.Generic;
+fun firstLength<S : IEnumerable<string?>>(items : S) i32 {
+    foreach (val item in items) { return item.Length; }
+    return 0;
+}

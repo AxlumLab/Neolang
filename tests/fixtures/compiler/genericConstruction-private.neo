@@ -1,0 +1,3 @@
+class Hidden { private ctor() {} }
+fun make<T : new()>() T { return new T(); }
+fun invalid() Hidden { return make<Hidden>(); }

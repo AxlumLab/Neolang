@@ -1,0 +1,2 @@
+import System;
+class Hidden : IDisposable { impl fun Dispose() {} fun bad() { Dispose(); } }

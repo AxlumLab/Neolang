@@ -1,0 +1,11 @@
+import System.Threading;
+class Counter {
+    static var next : i32 = 40;
+    static val first : i32 = advance();
+    static var total : i32 = first + 1;
+    var snapshot : i32 = total;
+    static fun advance() i32 { return Interlocked.Increment(ref next); }
+    fun increment() i32 { return ++total; }
+}
+class Derived : Counter {}
+fun read() i32 { return Derived.total; }

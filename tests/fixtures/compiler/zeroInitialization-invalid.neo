@@ -1,0 +1,10 @@
+struct Missing { var text : string }
+struct UnsetEntry { var label : Label }
+class Owner { var entry : Entry }
+struct ReadEarly { var length : i32 = label.text.Length, var label : Label = new Label() }
+fun allocate(n : i32) Entry[] { return new Entry[n] }
+fun refs(n : i32) string[] { return new string[n] }
+fun generic<T : struct>(n : i32) T[] { return new T[n] }
+fun nestedZero() Entry { return default(Entry) }
+fun unknownZero<T : struct>() T { return default(T) }
+fun unsafeAlias(n : i32) string[] { return new string?[n] }

@@ -1,0 +1,11 @@
+struct Label { var text : string = "ready" }
+struct Entry { var label : Label = new Label() }
+struct Optional { var text : string? }
+fun create() Entry { return new Entry() }
+fun entries() Entry[] { return [new Entry()] }
+fun empty() Label[] { return new Label[0] }
+fun optional(n : i32) Optional[] { return new Optional[n] }
+fun numbers(rows : i32, columns : i32) i32[,] { return new i32[rows, columns] }
+fun emptyText() string? { return default(string?) }
+fun zero() i32 { return default(i32) }
+fun maybe(n : i32) Label?[] { return new Label?[n] }

@@ -1,0 +1,4 @@
+fun invalid() {
+    val gauge = new Gauge()
+    gauge.level = 1
+}

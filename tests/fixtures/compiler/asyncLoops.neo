@@ -1,0 +1,39 @@
+import System
+import System.Threading.Tasks
+
+async fun collect(count : i32, next : Func<i32,Task<i32>>) Task<i32> {
+    var total = 0
+    for (var i = 0; i < count; i++) {
+        val n = await next(i)
+        if (n < 0) { continue }
+        if (n == 0) { break }
+        total += n
+    }
+    return total
+}
+
+async fun choose(check : Task<bool>, first : Task<i32>, second : Task<i32>) Task<i32> {
+    if (await check) { return await first }
+    else { return await second }
+}
+
+async fun nested(rows : i32[][], next : Func<i32,Task<i32>>) Task<i32> {
+    var total = 0
+    foreach (val row in rows) {
+        foreach (val x in row) {
+            val n = await next(x)
+            total += n
+        }
+    }
+    return total
+}
+
+async fun countWhile(next : Func<Task<bool>>) Task<i32> {
+    var count = 0
+    while (await next()) { count++ }
+    return count
+}
+
+async fun guarded(enabled : bool, check : Func<Task<bool>>, read : Func<Task<i32>>) Task<i32> {
+    return enabled && !await check() ? await read() : -1
+}

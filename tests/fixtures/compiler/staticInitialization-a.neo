@@ -1,0 +1,20 @@
+module Startup
+val seed : string = "ready"
+var optional : string?
+var assigned : string
+val started : i32 = start()
+fun start() i32 { assigned = seed; return 1 }
+class Names {
+    static prop value : string = "ok"
+    static prop copy : string = Names.value
+    static prop computed : string -> copy
+}
+class Conditional {
+    static prop title : string
+    static val ready : i32 = fill(out slot)
+    static var slot : string
+    static val assigned : string = title = slot
+    static fun fill(out text : string) i32 { text = "filled"; return 1 }
+    static val selected : string = true ? title : later
+    static val later : string = "later"
+}

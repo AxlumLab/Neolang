@@ -1,0 +1,3 @@
+import System.Collections.Generic;
+import Containers;
+fun wrong(items : List<Box<i32>>, value : Box<string>) { items.Add(value); }

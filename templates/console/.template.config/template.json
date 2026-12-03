@@ -1,0 +1,12 @@
+{
+  "author": "Neolang",
+  "identity": "Neolang.Templates.Console",
+  "name": "Neolang Console",
+  "shortName": "neoconsole",
+  "sourceName": "NeoProject",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "Neolang",
+    "type": "project"
+  }
+}

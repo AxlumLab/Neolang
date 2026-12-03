@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LanguageTargets>$(MSBuildThisFileDirectory)Neolang.targets</LanguageTargets>
+    <DefaultLanguageSourceExtension>.neo</DefaultLanguageSourceExtension>
+    <Language>Neolang</Language>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <NeoCompilerProject Condition="'$(NeoCompilerPath)' == ''">$(MSBuildThisFileDirectory)../src/Neo.Cli/Neo.Cli.csproj</NeoCompilerProject>
+    <NeoNullCheck Condition="'$(NeoNullCheck)' == ''">relaxed</NeoNullCheck>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Condition="'$(NeoCompilerPath)' == ''" Include="$(NeoCompilerProject)" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

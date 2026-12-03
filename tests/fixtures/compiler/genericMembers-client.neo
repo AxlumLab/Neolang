@@ -1,0 +1,3 @@
+import Members;
+module Client;
+fun call(counter : Counter) string { return counter.record<string>("client"); }

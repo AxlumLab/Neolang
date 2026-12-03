@@ -1,0 +1,14 @@
+import System.Threading;
+
+fun normal(registration : CancellationTokenRegistration) {
+    with registration;
+}
+
+fun optional(registration : CancellationTokenRegistration?, divisor : i32) i32 {
+    with registration;
+    return 42 / divisor;
+}
+
+fun empty() i32 {
+    with (val registration : CancellationTokenRegistration? = null) { return 1; }
+}

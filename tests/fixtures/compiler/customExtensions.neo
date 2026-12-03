@@ -1,0 +1,9 @@
+import System.Linq;
+import Neo.Compiler.Tests.ExtensionFixtures;
+fun choose() i32 { val r = new Receiver(); return r.Choose(3) + r.Choose("hello"); }
+fun guarded(value : string?) i32 { return value.HasText() ? value.Length : 0; }
+fun bump(ref value : i32) i32 { value.Bump(); return (value + 1).Twice(); }
+var order : i32 = 0;
+fun next() i32[] { order = order * 10 + 1; return [3, 4, 5]; }
+fun count() i32 { order = order * 10 + 2; return 2; }
+fun run() i32 { order = 0; val size = next().Take(count()).Count(); return order * 10 + size; }

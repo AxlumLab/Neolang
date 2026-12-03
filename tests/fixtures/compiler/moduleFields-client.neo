@@ -1,0 +1,4 @@
+import counters;
+module client;
+class Reader { fun current() i32 { return count; } }
+fun advance() i32 { return ++counters::count; }

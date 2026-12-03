@@ -1,0 +1,5 @@
+interface IValue { prop value : i32 }
+class Broken : IValue {
+    prop value : i32 -> read()
+    fun read() i32 { return 1; }
+}

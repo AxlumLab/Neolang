@@ -1,0 +1,41 @@
+import System
+import System.Threading.Tasks
+
+async fun load<T>(source : Task<T>, gate : Task) Task<T> {
+    val saved = await source
+    await gate
+    return saved
+}
+async fun create<T : new()>(gate : Task) ValueTask<T> {
+    await gate
+    return new T()
+}
+
+class Holder<T>(var item : T) {
+    async fun self(gate : Task) Task<Holder<T>> {
+        await gate
+        return this
+    }
+    async fun assign(source : Task<T>) Task<T> {
+        item = await source
+        return item
+    }
+    async fun read(gate : Task) Task<T> {
+        await gate
+        return this.item
+    }
+    async fun replace<U>(source : ValueTask<U>, next : T) Task<U> {
+        val result = await source
+        item = next
+        return result
+    }
+}
+async fun remember<T>(value : T, gate : Task) Task<Func<T>> {
+    val get : Func<T> = () -> value
+    await gate
+    return get
+}
+async fun close<T : IDisposable>(value : T, gate : Task) Task {
+    await gate
+    value.Dispose()
+}

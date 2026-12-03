@@ -1,0 +1,13 @@
+fun main() i32 {
+    var sum = 0;
+    for (i : i32 = 0;
+         i < 3;
+         i++) {
+        if (i == 0) {
+            sum += 1;
+        } else if (i == 1) {
+            sum += 2;
+        }
+    }
+    return sum;
+}

@@ -1,0 +1,2 @@
+import Containers;
+fun invalid() Factory<string> { return new Factory<string>(); }

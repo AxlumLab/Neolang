@@ -1,0 +1,3 @@
+import System.Collections.ObjectModel;
+class Numbers : Collection<i32> {}
+fun bad(items : Numbers) { items.ClearItems(); }

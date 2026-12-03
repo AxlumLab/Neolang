@@ -1,0 +1,5 @@
+fun divide(a : u64, b : u64) u64 { return a / b; }
+fun shift(a : u64, n : i32) u64 { var x = a; x >>= n; return x; }
+fun sum(a : u32, b : i32) i64 { return a + b; }
+fun atMost(a : f64, b : f64) bool { return a <= b; }
+fun atLeast(a : f64, b : f64) bool { return a >= b; }

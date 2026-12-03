@@ -1,0 +1,2 @@
+fun choose<T>(value : T) T { return value; }
+fun choose<U>(value : U) U { return value; }

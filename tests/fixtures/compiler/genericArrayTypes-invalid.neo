@@ -1,0 +1,2 @@
+import System.Collections.Generic;
+fun invalid(items : List<void[]>) {}

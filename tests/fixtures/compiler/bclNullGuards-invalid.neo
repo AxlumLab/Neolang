@@ -1,0 +1,25 @@
+import System;
+import System.IO;
+import Neo.Compiler.Tests;
+fun unchecked(text : string?) i32 {
+    string.IsNullOrEmpty(text);
+    return text.Length;
+}
+fun wrongBranch(text : string?) i32 {
+    if (string.IsNullOrEmpty(text)) { return text.Length; }
+    return 0;
+}
+fun changed(text : string?) i32 {
+    if (!string.IsNullOrEmpty(text) && (text = null) == null) { return text.Length; }
+    return 0;
+}
+fun failedParse(text : string?) i32 {
+    var parsed : Version? = null;
+    if (!Version.TryParse(text, out parsed)) { return parsed.Major; }
+    return 0;
+}
+fun optionalName(path : string?) string { return Path.GetFileName(path); }
+fun laterWrite(text : string?) i32 {
+    if (NullContracts.HasValue(text, text = null)) { return text.Length; }
+    return 0;
+}

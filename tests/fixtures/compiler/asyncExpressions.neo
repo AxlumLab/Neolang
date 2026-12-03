@@ -1,0 +1,24 @@
+import System
+import System.Threading.Tasks
+
+async fun ordered(left : Func<i32>, next : Func<Task<i32>>, last : Func<i32>, combine : Func<i32,i32,i32,i32>) Task<i32> {
+    return combine(left(), left() + await next(), last())
+}
+
+async fun prefix(first : Task<i32>, next : Func<Task<i32>>) Task<i32> {
+    return await first * 10 + await next()
+}
+
+async fun text(source : Func<string>, index : Task<i32>) Task<string> {
+    return source().Substring(await index)
+}
+
+class Pair(val first : i32, val second : i32) {}
+async fun construct(value : Func<i32>, gate : Task<i32>) Task<i32> {
+    val pair = new Pair(value(), await gate)
+    return pair.first - pair.second
+}
+
+async fun shift(now : Func<DateTime>, days : Task<f64>) Task<DateTime> {
+    return now().AddDays(await days)
+}

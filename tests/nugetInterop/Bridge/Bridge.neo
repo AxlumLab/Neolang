@@ -1,0 +1,21 @@
+import Sample.Contracts;
+module Bridge;
+
+fun next(value : i32) i32 {
+    return Counter.Increment(value);
+}
+
+class Key(val code : i32) {
+    static fun ==(left : Key, right : Key) bool { return left.code == right.code }
+    static fun !=(left : Key, right : Key) bool { return left.code != right.code }
+}
+
+fun equalKeys(left : Key, right : Key) bool { return left == right }
+
+import System.Threading.Tasks
+async fun nextAsync(input : Task<i32>) Task<i32> {
+    val n = await input
+    return next(n)
+}
+
+fun maybe<T>(value : T?) T? { return value }

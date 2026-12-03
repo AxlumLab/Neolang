@@ -1,0 +1,6 @@
+fun Evaluate(a : bool, b : bool) i32 {
+    var calls = 0;
+    var result = !a || b && (calls += 1) > 0;
+    if (result) { return 10 + calls; }
+    return calls;
+}

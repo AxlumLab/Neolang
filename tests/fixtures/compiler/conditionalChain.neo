@@ -1,0 +1,10 @@
+fun Classify(x : i32) i32 {
+    if (x == 0) var local = 0;
+    else if (x == 1) var local = 1;
+    else var local = 2;
+    var local = 10;
+    if (x < 0) return local;
+    else if (x == 0) return 20;
+    else if (x < 3) return 30;
+    else return 40;
+}

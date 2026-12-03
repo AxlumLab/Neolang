@@ -1,0 +1,12 @@
+import Pairs
+fun update(ref pair : Pair<i32>) i32 { pair.first++; return pair.replace(12) }
+fun create() Pair<string> { return new Pair<string>("import", "ok") }
+fun empty(n : i32) Pair<i32>[] { return new Pair<i32>[n] }
+fun blanks() Pair<string?> {
+    var p = new Pair<string?>(null, null)
+    p.first = null
+    p.second = null
+    p.replace(null)
+    return p
+}
+fun get(pair : Pair<string?>) string? { return pair.replace(null) }

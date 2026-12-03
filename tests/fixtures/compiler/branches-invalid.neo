@@ -1,0 +1,1 @@
+internal class Hidden {} fun Leak() Hidden { return new Hidden(); }

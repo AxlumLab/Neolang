@@ -1,0 +1,2 @@
+import choices;
+fun verify() bool { return available(Status.ready); }

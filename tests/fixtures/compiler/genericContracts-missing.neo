@@ -1,0 +1,4 @@
+module Contracts;
+class Broken(val value : i32) : IBox<i32> {
+    fun echo(item : string) string { return item; }
+}

@@ -1,0 +1,2 @@
+interface IValue { value<T>() : i32; }
+class Invalid : IValue { fun value() i32 { return 1; } }

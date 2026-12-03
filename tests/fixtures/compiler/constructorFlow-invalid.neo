@@ -1,0 +1,30 @@
+class Missing { val required : string; }
+
+class Partial {
+    val value : string;
+    ctor(flag : bool, value : string) {
+        if (flag) { return; }
+        this.value = value;
+    }
+}
+
+class Early {
+    val copy : string = later;
+    val later : string = "ready";
+}
+
+class Escapes {
+    val name : string;
+    ctor(name : string) {
+        publish(this);
+        this.name = name;
+    }
+}
+fun publish(item : Escapes) {}
+
+class CallsEarly {
+    val name : string;
+    ctor() { observe(); name = "ready"; }
+    fun observe() { publishName(name); }
+}
+fun publishName(value : string) {}

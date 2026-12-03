@@ -1,0 +1,7 @@
+import System;
+class Base {}
+final class Derived : Base { fun score() i32 { return 42; } }
+fun create() Base { return cast<Base>(new Derived()); }
+fun score(value : Base) i32 { return cast<Derived>(value).score(); }
+fun text(value : object) string { return cast<string>(value); }
+fun compare(value : IComparable) IConvertible { return cast<IConvertible>(value); }

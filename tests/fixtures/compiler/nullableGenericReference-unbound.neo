@@ -1,0 +1,2 @@
+fun maybe<T>(value : T?) T? { return value }
+fun invalid<T>() T? { return maybe<T>(null) }

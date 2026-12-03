@@ -1,0 +1,9 @@
+fun test(arr : i32[]) i32 {
+    try {
+        return arr[0];
+    } catch (e : Exception) {
+        throw e;
+    } finally {
+        arr[0] = 1;
+    }
+}

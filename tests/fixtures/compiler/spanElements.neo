@@ -1,0 +1,12 @@
+import System;
+import System.Threading;
+fun edit(x : Span<i32>, index : i32[]) i32 {
+    x[index[0]++] += 3;
+    return Interlocked.Increment(ref x[0]);
+}
+fun read(x : ReadOnlySpan<i32>) i32 { return x[0]; }
+fun editFirst(x : Span<i32>) i32 {
+    x.GetPinnableReference() = 20;
+    Interlocked.Increment(ref x.GetPinnableReference());
+    return x.GetPinnableReference();
+}

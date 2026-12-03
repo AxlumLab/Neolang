@@ -1,0 +1,4 @@
+class Meter {
+    prop value : i32 = 42 { get -> read() }
+    fun read() i32 { return 0; }
+}

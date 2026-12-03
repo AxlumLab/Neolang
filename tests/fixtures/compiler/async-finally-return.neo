@@ -1,0 +1,4 @@
+import System.Threading.Tasks
+async fun invalid(gate : Task) Task<i32> {
+    try { return 1 } finally { await gate; return 2 }
+}

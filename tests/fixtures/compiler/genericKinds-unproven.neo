@@ -1,0 +1,2 @@
+module Kinds;
+fun invalid<T>(item : T) T { return reference(item); }

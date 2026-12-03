@@ -1,0 +1,16 @@
+import System
+import System.Threading.Tasks
+
+async fun run(first : IAsyncDisposable?, second : IAsyncDisposable, body : Task<i32>) ValueTask<i32> {
+    async with var original = first
+    original = second
+    async with (val inner = second) { return await body }
+}
+
+async fun readValue(input : ValueTask<i32>) Task<i32> {
+    return 1 + await input
+}
+
+async fun acquire(resource : Task<IAsyncDisposable>) ValueTask {
+    async with await resource
+}

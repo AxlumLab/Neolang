@@ -1,0 +1,11 @@
+fun next(values : u8[], index : i32[]) i32 {
+    return ++values[index[0]++];
+}
+
+fun previous(values : f64[]) f64 {
+    return values[0]--;
+}
+
+fun negate(x : i8) i32 { return -x; }
+fun invert(x : u64) u64 { return ~x; }
+fun step(x : i64) i64 { return --x; }

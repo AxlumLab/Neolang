@@ -1,0 +1,6 @@
+module App;
+fun Offset(x : i32) i32 { return x + 1; }
+fun Run(x : i32) i32 {
+    var Worker = new Worker();
+    return Worker.Compute(x);
+}

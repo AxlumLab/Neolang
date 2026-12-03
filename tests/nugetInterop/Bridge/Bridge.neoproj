@@ -1,0 +1,9 @@
+<Project Sdk="Neolang.Sdk/0.1.0-preview.45">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Neolang.Sample.Bridge</PackageId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Neolang.Sample.Contracts" Version="1.0.0" />
+  </ItemGroup>
+</Project>

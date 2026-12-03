@@ -1,0 +1,2 @@
+import Neo.Compiler.Tests.ExtensionFixtures;
+fun nonempty(text : string) bool { return text.MapTwice(n -> n > 0, s -> s.Length); }

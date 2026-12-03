@@ -1,0 +1,1 @@
+fun invalid<T : new()>() T { return new T(42); }

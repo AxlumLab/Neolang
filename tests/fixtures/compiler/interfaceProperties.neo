@@ -1,0 +1,15 @@
+import System.Runtime.CompilerServices;
+import System.ComponentModel;
+class Box : IStrongBox {
+    prop Value : object = "initial"
+}
+class Change : IChangeTracking {
+    var dirty : bool = true;
+    prop IsChanged : bool -> read()
+    fun read() bool { return dirty; }
+    fun AcceptChanges() { dirty = false; }
+}
+fun replace(box : IStrongBox, value : object) object {
+    box.Value = value;
+    return box.Value;
+}

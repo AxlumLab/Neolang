@@ -1,0 +1,2 @@
+class Parent { private fun secret() i32 { return 1; } }
+class Child : Parent { fun read() i32 { return super.secret(); } }

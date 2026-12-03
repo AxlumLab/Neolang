@@ -1,0 +1,13 @@
+interface ILevel { prop level : i32 }
+struct Gauge : ILevel {
+    prop level : i32 = 2 { set -> field = value * 2 }
+    prop doubled : i32 -> level * 2
+    prop(get, private set) ticks : i32 = 1
+    fun tick() { ticks++ }
+    prop note : string?
+}
+fun update(ref gauge : Gauge) { gauge.level += 3 }
+fun element(items : Gauge[]) { items[0].level = 6 }
+fun constrained<T : struct & ILevel>(ref item : T) { item.level++ }
+fun advance(ref gauge : Gauge) { constrained<Gauge>(ref gauge) }
+fun boxed(value : Gauge) ILevel { return value }

@@ -1,0 +1,18 @@
+interface ICounter {
+    prop count : i32
+    prop(get) label : string
+    prop(set) input : i32
+}
+interface IDetailed : ICounter {}
+class Counter : IDetailed {
+    prop count : i32
+    prop label : string -> read()
+    fun read() string { return "counter"; }
+    prop input : i32 { set -> write(value) }
+    fun write(value : i32) { count = value; }
+}
+fun update(item : IDetailed) i32 {
+    item.input = 3;
+    item.count += item.label.Length;
+    return item.count;
+}

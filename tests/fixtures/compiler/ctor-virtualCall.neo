@@ -1,0 +1,4 @@
+class Parent {
+    ctor() { ready(); }
+    virtual fun ready() {}
+}

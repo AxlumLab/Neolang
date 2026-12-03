@@ -1,0 +1,9 @@
+import Neo.Compiler.Tests;
+import System.Collections.Generic;
+fun fieldRead(value : NullableMemberFixture) i32 { return value.Optional.Length; }
+fun staticRead() string { return NullableMemberFixture.Global; }
+fun restricted(value : NullableMemberFixture) { value.Restricted = null; }
+fun propertyRead(value : NullableMemberFixture) i32 { return value.Restricted.Length; }
+fun itemRead(items : List<string?>) i32 { return items[0].Length; }
+fun itemWrite(items : List<string>) { items[0] = null; }
+fun assignedNull(value : NullableMemberFixture) string { return value.Optional = null; }

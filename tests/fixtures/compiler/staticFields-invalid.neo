@@ -1,0 +1,4 @@
+class Constants {
+    static val number : i32 = 2;
+}
+fun invalid() { Constants.number = 4; }

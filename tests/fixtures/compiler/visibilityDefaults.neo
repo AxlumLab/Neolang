@@ -1,0 +1,14 @@
+module Visibility;
+private val seed : i32 = 3;
+private class Helper { fun read() i32 { return seed; } }
+private fun secret() i32 { return new Helper().read(); }
+
+class Sample {
+    val count : i32;
+    prop label : string = "ok"
+    private var hidden : i32;
+    ctor(n : i32) { count = n; }
+    private ctor() {}
+    fun public() i32 { return count + secret(); }
+}
+fun read() i32 { return new Sample(4).public(); }

@@ -1,0 +1,2 @@
+module Primary;
+fun change(item : Item) { item.size = 0; }

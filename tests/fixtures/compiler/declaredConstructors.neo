@@ -1,0 +1,29 @@
+import System;
+
+var order : i32 = 0;
+fun step(n : i32) i32 { order = order * 10 + n; return n; }
+
+class Parent {
+    var first : i32 = step(1);
+    val value : i32;
+    protected ctor(value : i32) {
+        this.value = value;
+        step(2);
+    }
+}
+
+class Child : Parent {
+    var third : i32 = step(3);
+    val extra : i32;
+    ctor(value : i32, extra : i32 = 7) : Parent(value) {
+        this.extra = extra;
+        step(4);
+    }
+    ctor(text : string) : Parent(text.Length) { extra = 0; }
+}
+
+class ScriptError : Exception {
+    ctor(text : string) : Exception(text) {}
+}
+
+fun make() Child { return new Child(5); }

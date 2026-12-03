@@ -1,0 +1,12 @@
+import System;
+fun release<T : IDisposable>(first : T, second : T, divisor : i32) i32 {
+    with var saved = first;
+    saved = second;
+    with (val inner = second) { return 8 / divisor; }
+}
+fun optional<T : struct & IDisposable>(item : T?) {
+    with item;
+}
+fun reference<T : class & IDisposable>(item : T?) {
+    with item;
+}

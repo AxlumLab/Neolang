@@ -1,0 +1,15 @@
+import System.Threading.Tasks
+import System.Collections.Generic
+
+class Player(val id : i32) {}
+async fun player(source : Task<Player>) Task<Player> { return await source }
+async fun playerValue(source : ValueTask<Player>) ValueTask<Player> { return await source }
+async fun roster(source : ValueTask<List<Player>>, wait : Task) Task<List<Player>> {
+    val players = await source
+    await wait
+    return players
+}
+async fun create(id : Task<i32>) ValueTask<Player> { return new Player(await id) }
+
+enum Status : i32 { Ready = 3 }
+async fun status(input : ValueTask<Status>) Task<Status> { return await input }

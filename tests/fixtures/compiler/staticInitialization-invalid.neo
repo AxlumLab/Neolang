@@ -1,0 +1,19 @@
+module StaticState
+var first : string = second
+var second : string = "ready"
+class Cache { static prop name : string }
+class CycleA { static prop text : string = CycleB.text }
+class CycleB { static prop text : string = CycleA.text }
+class Indirect {
+    static val first : string = read()
+    static prop computed : string -> title
+    static prop title : string = "later"
+    static fun read() string { return computed }
+}
+struct Record { var value : string = "initialized" }
+struct Shared { static var record : Record }
+class Lookup { var text : string = Registry.name }
+class Registry {
+    static val lookup : Lookup = new Lookup()
+    static prop name : string = "later"
+}

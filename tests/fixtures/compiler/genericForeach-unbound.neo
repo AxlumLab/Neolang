@@ -1,0 +1,4 @@
+fun count<T>(items : T) i32 {
+    foreach (val item in items) { return 1; }
+    return 0;
+}

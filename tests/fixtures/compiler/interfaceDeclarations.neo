@@ -1,0 +1,18 @@
+import System;
+
+class Meter : IMeter {
+    fun read(step : i32) i32 { return step + 10; }
+    impl fun reset() i32 { return 4; }
+    fun Dispose() {}
+}
+interface IMeter : IReading, IDisposable {
+    reset() : i32;
+}
+interface IReading {
+    read(step : i32 = 2) : i32;
+}
+fun measure(meter : IMeter) i32 {
+    meter.Dispose();
+    return meter.read() + meter.reset();
+}
+fun run() i32 { return measure(new Meter()); }

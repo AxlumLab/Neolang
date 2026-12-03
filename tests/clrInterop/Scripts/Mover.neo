@@ -1,0 +1,16 @@
+import Engine;
+import System;
+module Scripts;
+
+internal class Mover : IUpdatable {
+    private var position : i32;
+    fun Tick() i32 {
+        position += 1;
+        return position;
+    }
+}
+
+fun CreateMover() IUpdatable {
+    Console.WriteLine("Creating Mover");
+    return new Mover();
+}

@@ -1,0 +1,8 @@
+import System;
+fun empty() string { return string.Empty; }
+fun fullName() string { return String.Empty; }
+fun maybe(flag : bool) string { return flag ? string.Empty : null; }
+fun boxed(x : i32?) object { return x; }
+fun take(text : string) string { return text; }
+fun pass() string { return take(null); }
+fun allowedByBcl() bool { return string.IsNullOrEmpty(null); }

@@ -1,0 +1,8 @@
+import System.Collections.Generic;
+fun Lookup(key : string) i32 {
+    var table = new Dictionary<string,i32>();
+    table.Add("known", 42);
+    var result = 123;
+    table.TryGetValue(key, out result);
+    return result;
+}

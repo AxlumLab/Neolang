@@ -1,0 +1,1 @@
+fun invalid(ref gauge : Gauge) { gauge.ticks = 2 }

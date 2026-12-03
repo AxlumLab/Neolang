@@ -1,0 +1,9 @@
+import System.Collections.Generic;
+fun Visit(items : IEnumerable<i32>, mode : i32) i32 {
+    foreach (val item in items) {
+        if (mode == 1) { return item; }
+        if (mode == 2) { break; }
+        if (mode == 3) { return item / 0; }
+    }
+    return 0;
+}

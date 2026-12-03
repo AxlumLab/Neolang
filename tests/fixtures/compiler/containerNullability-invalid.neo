@@ -1,0 +1,13 @@
+import Neo.Compiler.Tests
+import System.Collections.Generic
+fun mutable(items : List<string?>) List<string> { return items }
+fun widenMutable(items : List<string>) IList<string?> { return items }
+fun expect(items : List<List<string>>) {}
+fun nested(items : List<List<string?>>) { expect(items) }
+fun covariant(items : List<string?>) IEnumerable<string> { return items }
+fun iterate(items : List<string?>) i32 {
+    foreach (val item in items) { return item.Length }
+    return 0
+}
+fun imported() List<List<string>> { return ReferenceContractFixtures.Nested() }
+fun importedArgument(items : List<List<string>>) { ReferenceContractFixtures.Mutate(items) }

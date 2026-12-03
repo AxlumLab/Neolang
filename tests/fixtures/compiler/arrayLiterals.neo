@@ -1,0 +1,9 @@
+fun values(n : i32) i64[] {
+    var result : i64[] = [];
+    result = [n++, n++, n];
+    return result;
+}
+fun names() string[] { return ["alpha", "beta"]; }
+fun empty() string[] { return []; }
+class Player {}
+fun roster() Player[] { return [new Player()]; }

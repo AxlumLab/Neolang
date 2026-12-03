@@ -1,0 +1,26 @@
+import System;
+import System.IO;
+import System.Collections.Generic;
+import System.Text.RegularExpressions;
+
+fun main(args : string[]) i32 {
+    if (args.Length == 0) {
+        Console.WriteLine("Usage: wordcount <file>")
+        return 1
+    }
+    var counts = new Dictionary<string,i32>()
+    foreach (val line in File.ReadLines(args[0])) {
+        foreach (val word in Regex.Split(line, "[^A-Za-z0-9]+")) {
+            if (word.Length == 0) { continue }
+            var count = 0
+            counts.TryGetValue(word, out count)
+            counts[word] = count + 1
+        }
+    }
+    foreach (val word in counts.Keys) {
+        Console.Write(word)
+        Console.Write(" ")
+        Console.WriteLine(counts[word])
+    }
+    return 0
+}

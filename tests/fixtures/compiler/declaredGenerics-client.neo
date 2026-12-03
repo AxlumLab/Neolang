@@ -1,0 +1,2 @@
+import GenericTools;
+fun run() i32 { return identity<i32>(31); }

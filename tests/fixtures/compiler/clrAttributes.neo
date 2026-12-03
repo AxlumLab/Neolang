@@ -1,0 +1,14 @@
+import System;
+[Obsolete("use ready", DiagnosticId = "NEO1001")]
+fun legacy() i32 { return 42; }
+[System.ObsoleteAttribute("old class")]
+class Old {
+    [Obsolete] prop score : i32
+}
+import System.Runtime.CompilerServices;
+fun source(value : i32, [CallerArgumentExpression("value")] text : string = "") string { return text; }
+fun use() string { return source(3 + 4); }
+[Flags]
+enum Options : i32 { first = 1, second = 2 }
+[Obsolete]
+var oldValue : i32 = 0;

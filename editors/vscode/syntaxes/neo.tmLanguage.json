@@ -1,0 +1,135 @@
+{
+  "name": "Neolang",
+  "scopeName": "source.neo",
+  "patterns": [
+    {
+      "match": "//.*$",
+      "name": "comment.line.double-slash.neo"
+    },
+    {
+      "name": "comment.block.neo",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted.double.neo",
+      "begin": "\"",
+      "end": "\"|(?<!\\\\)$"
+    },
+    {
+      "match": "'[^'\r\n]'",
+      "name": "string.quoted.single.neo"
+    },
+    {
+      "match": "\\b(fun)\\b\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.neo"
+        },
+        "2": {
+          "name": "entity.name.function.neo"
+        }
+      }
+    },
+    {
+      "match": "\\b(class|struct|interface|enum)\\b\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.neo"
+        },
+        "2": {
+          "name": "entity.name.type.neo"
+        }
+      }
+    },
+    {
+      "match": "\\b(var|val|const)\\b\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.neo"
+        },
+        "2": {
+          "name": "variable.other.readwrite.neo"
+        }
+      }
+    },
+    {
+      "match": "\\b(prop)\\b\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.neo"
+        },
+        "2": {
+          "name": "variable.other.property.neo"
+        }
+      }
+    },
+    {
+      "match": "\\b(module|import)\\b\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.neo"
+        },
+        "2": {
+          "name": "entity.name.namespace.neo"
+        }
+      }
+    },
+    {
+      "match": "\\b(?:if|else|while|for|foreach|in|with|await|try|catch|finally|throw|continue|break|return)\\b",
+      "name": "keyword.control.neo"
+    },
+    {
+      "match": "\\b(?:fun|class|struct|interface|enum|prop|var|val|ctor|dtor)\\b",
+      "name": "storage.type.neo"
+    },
+    {
+      "match": "\\b(?:private|protected|internal|override|async|static|impl|const|inline|virtual|extern|final|out|ref)\\b",
+      "name": "storage.modifier.neo"
+    },
+    {
+      "match": "\\b(?:module|import)\\b",
+      "name": "keyword.control.import.neo"
+    },
+    {
+      "match": "\\b(?:new|typeof|default|cast)\\b",
+      "name": "keyword.operator.word.neo"
+    },
+    {
+      "match": "\\b(?:true|false|null)\\b",
+      "name": "constant.language.neo"
+    },
+    {
+      "match": "\\b(?:this|super)\\b",
+      "name": "variable.language.neo"
+    },
+    {
+      "match": "\\b(?:i8|u8|i16|u16|i32|u32|i64|u64|f32|f64|bool|void|string|object|char)\\b",
+      "name": "storage.type.primitive.neo"
+    },
+    {
+      "match": "\\b(?:0[xX][a-fA-F0-9]+|[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?)[fFdDuUlL]*",
+      "name": "constant.numeric.neo"
+    },
+    {
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()",
+      "name": "entity.name.function.neo"
+    },
+    {
+      "match": "\\b[A-Z]\\w*",
+      "name": "support.type.neo"
+    },
+    {
+      "match": "(?<=\\.)[A-Za-z_]\\w*",
+      "name": "variable.other.property.neo"
+    },
+    {
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*:)",
+      "name": "variable.parameter.neo"
+    },
+    {
+      "match": "[-+*/%=!<>&|^~?]+",
+      "name": "keyword.operator.neo"
+    }
+  ]
+}

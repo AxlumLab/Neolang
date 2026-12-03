@@ -1,0 +1,6 @@
+module Arithmetic;
+internal fun Hidden() i32 { return 40; }
+fun Answer() i32 { return Hidden() + 2; }
+class PublicType {}
+internal class AssemblyOnly {}
+fun export() i32 { return Answer(); }

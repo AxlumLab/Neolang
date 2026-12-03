@@ -1,0 +1,8 @@
+fun write(ref gauge : Gauge) i32 {
+    gauge.level++
+    gauge.tick()
+    return gauge.doubled
+}
+fun empty(size : i32) Gauge[] { return new Gauge[size] }
+fun bump<T : struct & ILevel>(ref value : T) { value.level++ }
+fun advance(ref gauge : Gauge) { bump<Gauge>(ref gauge) }

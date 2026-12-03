@@ -1,0 +1,7 @@
+fun length(value : string?) i32 {
+    if (value == null) { return 0; }
+    return value.Length;
+}
+fun select(value : string?) string { return null != value ? value : string.Empty; }
+fun hasText(value : string?) bool { return value != null && value.Length > 0; }
+fun assigned(value : string?) i32 { value = "safe"; return value.Length; }

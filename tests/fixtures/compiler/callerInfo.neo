@@ -1,0 +1,14 @@
+import System;
+import Neo.Compiler.Tests;
+var origin : CallerDetails = new CallerDetails();
+fun details() CallerDetails {
+    return new CallerDetails();
+}
+fun fromLambda() Func<CallerDetails> { return () -> new CallerDetails(); }
+fun explicitDetails() CallerDetails { return new CallerDetails("given", "file", 77); }
+fun text(value : i32) string {
+    return CallerExtensions.Capture((value /* keep */ +
+        0x10));
+}
+fun receiver() string { return ("a" + "b").Describe(); }
+fun require(value : string?) { ArgumentNullException.ThrowIfNull(value); }

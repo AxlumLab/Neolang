@@ -1,0 +1,2 @@
+module Client;
+fun run(item : IDetailed) i32 { item.input = 11; return item.count; }

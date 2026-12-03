@@ -1,0 +1,2 @@
+import System.Threading.Tasks
+async fun invalid() Task { return 3 }

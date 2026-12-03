@@ -1,0 +1,7 @@
+import Neo.Compiler.Tests
+fun uncheckedText() string { return LegacyReferenceFixture.Read() }
+fun uncheckedLength() i32 { return LegacyReferenceFixture.Read().Length }
+fun required(text : string) {}
+fun argument() { required(LegacyReferenceFixture.Read()) }
+fun field() string { return LegacyReferenceFixture.Text }
+fun element() string { return LegacyReferenceFixture.Items[0] }

@@ -1,0 +1,6 @@
+import System.Threading.Tasks
+fun add(ref target : i32, n : i32) { target += n }
+async fun invalid(task : Task<i32>) Task {
+    var n = 0
+    add(ref n, await task)
+}

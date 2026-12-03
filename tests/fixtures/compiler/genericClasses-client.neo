@@ -1,0 +1,6 @@
+import Containers;
+fun run() i32 {
+    val box = new Box<i32>(5);
+    box.value += 4;
+    return box.read();
+}

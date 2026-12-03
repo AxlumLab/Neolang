@@ -1,0 +1,4 @@
+import System
+fun invalid(item : IAsyncDisposable) {
+    async with item
+}

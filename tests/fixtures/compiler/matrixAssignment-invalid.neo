@@ -1,0 +1,1 @@
+fun bad(m : i32[,]) i32 { return m[0]; }

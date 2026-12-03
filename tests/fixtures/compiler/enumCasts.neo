@@ -1,0 +1,8 @@
+import System;
+enum Small : u8 { zero }
+enum Wide : u64 { high = 18446744073709551615UL }
+fun narrow(x : i64) u32 { return cast<u32>(cast<Small>(x)); }
+fun maximum() u64 { return cast<u64>(Wide.high); }
+fun external(x : i32) DayOfWeek { return cast<DayOfWeek>(x); }
+fun decode(x : DayOfWeek) i64 { return cast<i64>(x); }
+fun convert(x : DayOfWeek) Small { return cast<Small>(x); }

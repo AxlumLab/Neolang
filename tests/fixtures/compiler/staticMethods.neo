@@ -1,0 +1,7 @@
+class Arithmetic {
+    static fun twice(n : i32) i32 { return n * 2; }
+    static fun sum(a : i32, b : i32) i32 { return twice(a) + b; }
+    fun instanceCall(n : i32) i32 { return sum(n, 1); }
+}
+class Derived : Arithmetic {}
+fun invoke() i32 { return Derived.sum(20, 2); }

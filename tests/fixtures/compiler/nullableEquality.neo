@@ -1,0 +1,13 @@
+import System;
+fun equal(a : i32?, b : i64?) bool { return a == b; }
+fun different(a : i32?, b : i64?) bool { return a != b; }
+fun plain(a : i32, b : i32?) bool { return a == b; }
+fun floats(a : f64?, b : f64?) bool { return a == b; }
+fun dates(a : DateTime?, b : DateTime?) bool { return a != b; }
+fun record(trace : i32[], digit : i32, value : i32?) i32? {
+    trace[0] = trace[0] * 10 + digit;
+    return value;
+}
+fun ordered(values : i32?[], trace : i32[]) bool {
+    return record(trace, 1, values[0]) == record(trace, 2, values[1]);
+}

@@ -1,0 +1,1 @@
+fun bad(values : i32[]) i32[] { return values.Where(x -> x > 0).ToArray(); }

@@ -1,0 +1,3 @@
+import Neo.Compiler.Tests
+fun missing(out value : string) { ReferenceContractFixtures.WriteMaybe(out value) }
+fun bad(ref value : string?) { ReferenceContractFixtures.ReadRequired(ref value) }

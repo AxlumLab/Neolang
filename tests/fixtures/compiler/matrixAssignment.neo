@@ -1,0 +1,6 @@
+fun update(matrix : i32[,]) i32 {
+    var i = 0;
+    var j = 1;
+    matrix[i++, j++] += 5;
+    return matrix[0, 1] + i * 10 + j;
+}

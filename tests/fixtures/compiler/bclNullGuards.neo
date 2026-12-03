@@ -1,0 +1,26 @@
+import System;
+import System.IO;
+fun length(text : string?) i32 {
+    if (string.IsNullOrEmpty(text)) { return 0; }
+    return text.Length;
+}
+fun both(a : string?, b : string?) i32 {
+    if (!string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b)) { return a.Length + b.Length; }
+    return 0;
+}
+fun either(a : string?, b : string?) i32 {
+    if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) { return 0; }
+    return a.Length + b.Length;
+}
+fun major(text : string?) i32 {
+    var parsed : Version? = null;
+    return Version.TryParse(text, out parsed) ? parsed.Major : -1;
+}
+fun require(text : string?) i32 {
+    ArgumentNullException.ThrowIfNull(text, "text");
+    return text.Length;
+}
+fun fileName(path : string?) string {
+    if (path == null) { return string.Empty; }
+    return Path.GetFileName(path);
+}

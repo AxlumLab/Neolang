@@ -1,0 +1,8 @@
+final class Derived : Parent {
+    fun read() i32 { return getValue(); }
+}
+class Parent {
+    private var value : i32 = 42;
+    protected fun getValue() i32 { return value; }
+    private fun secret() i32 { return value; }
+}

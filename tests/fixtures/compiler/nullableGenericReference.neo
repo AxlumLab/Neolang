@@ -1,0 +1,15 @@
+module Optional;
+class Entry(val id : i32)
+fun empty<T : class>() T? { return null; }
+fun choose<T : class>(value : T?, fallback : T) T {
+    if (value == null) { return fallback; }
+    return value;
+}
+fun optionalEntry<T : Entry>(value : T?) T? { return value; }
+fun example() string { return choose<string>(empty<string>(), "ok"); }
+fun maybe<T>(value : T?) T? { return value }
+fun fallbackValue<T>(value : T?, other : T) T {
+    if (value == null) { return other }
+    return value
+}
+fun preserve<T>(value : T) T { return value }

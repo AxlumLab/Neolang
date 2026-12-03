@@ -1,0 +1,12 @@
+class Base {
+    virtual fun update(ref value : i32) i32 { return ++value; }
+}
+class Child : Base {
+    override fun update(ref value : i32) i32 { value += 2; return value; }
+}
+fun update(ref value : i32) i32 {
+    val worker : Base = new Child();
+    return worker.update(ref value);
+}
+fun parse(text : string, out value : i32) bool { return i32.TryParse(text, out value); }
+fun forward(text : string, out value : i32) bool { return parse(text, out value); }

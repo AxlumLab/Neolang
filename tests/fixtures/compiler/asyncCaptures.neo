@@ -1,0 +1,23 @@
+import System
+import System.Threading.Tasks
+
+async fun counter(seed : i32, publish : Action<Func<i32>>, gate : Task<i32>) Task<Func<i32>> {
+    var total = seed
+    publish(() -> ++total)
+    val change = await gate
+    total += change
+    return () -> total += seed
+}
+
+async fun capturedArgument(seed : i32, publish : Action<Func<i32>>, gate : Task<i32>) Task<i32> {
+    publish(() -> ++seed)
+    seed += await gate
+    return seed
+}
+
+async fun callbacks(items : i32[], publish : Action<Func<i32>>, pause : Func<i32,Task>) Task {
+    foreach (val item in items) {
+        publish(() -> item)
+        await pause(item)
+    }
+}

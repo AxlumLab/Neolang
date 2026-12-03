@@ -1,0 +1,16 @@
+import System.Collections.Generic;
+var label : string? = null;
+class Entry {
+    prop title : string? = null
+}
+fun choose(flag : bool, fallback : string?) string? {
+    var local : string? = "value";
+    local = null;
+    label = null;
+    return flag ? fallback : null;
+}
+fun empty() string? { return choose(true, null); }
+fun required(value : string) string { return value; }
+fun nested(value : Dictionary<i32,List<string?>>) Dictionary<i32,List<string?>> { return value; }
+fun entries() string?[] { return ["hello", null]; }
+fun clear(items : string?[]?) string?[]? { return null; }

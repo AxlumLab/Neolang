@@ -1,0 +1,2 @@
+module Kinds;
+fun invalid() i32? { return zero<i32?>(); }

@@ -1,0 +1,1 @@
+import System; fun Invalid() { String.Empty  = "x"; }

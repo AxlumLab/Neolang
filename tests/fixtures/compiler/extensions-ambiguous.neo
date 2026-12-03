@@ -1,0 +1,3 @@
+import Neo.Compiler.Tests.ExtensionFixtures;
+import Neo.Compiler.Tests.OtherExtensions;
+fun bad(value : string) i32 { return value.Shared(); }

@@ -1,0 +1,22 @@
+import System;
+module Contracts;
+
+interface IMapper {
+    map<T>(item : T) : T;
+    close<T : IDisposable>(ref item : T);
+}
+interface IDerived : IMapper {}
+class Mapper : IDerived {
+    var called : i32;
+    fun map<U>(item : U) U { called += 1; return item; }
+    impl fun close<U : IDisposable>(ref item : U) { called += 2; item.Dispose(); }
+}
+fun call(mapper : IDerived) string { return mapper.map<string>("ok"); }
+fun infer(mapper : IMapper) i32 { return mapper.map(42); }
+interface IBaseChoice { choose(value : i32) : i32; }
+interface IChoice : IBaseChoice { choose<T>(value : T) : i32; }
+class Choice : IChoice {
+    fun choose(value : i32) i32 { return 1; }
+    fun choose<T>(value : T) i32 { return 2; }
+}
+fun choices(item : IChoice) i32 { return item.choose(0) * 10 + item.choose<i32>(0); }

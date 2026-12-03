@@ -1,0 +1,26 @@
+import System;
+module Primary;
+class Parent(val id : i32)
+class Item(val key : string, var count : i32, seed : i32 = 3) : Parent(seed) {
+    prop(get, private set) size : i32 = seed
+    prop doubled : i32 -> count * 2
+    prop level : i32 = 1 {
+        set -> field = value * 10
+    }
+    fun grow() { size++; }
+}
+class Manual {
+    prop(get) id : i32
+    ctor(value : i32) { this.id = value; }
+}
+fun create() Item { return new Item("a", 4); }
+
+class Player(val id : i32) {
+    prop name : string = ""
+    prop(get, private set) health : i32 = 100
+    prop isAlive : bool -> health > 0
+
+    prop level : i32 = 1 {
+        set -> field = Math.Clamp(value, 1, 100)
+    }
+}

@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <PackageId>Neolang.Sdk</PackageId>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">0.1.0-preview.45</PackageVersion>
+    <PackageType>MSBuildSdk</PackageType>
+    <Authors>Neolang</Authors>
+    <Description>Neolang compiler and MSBuild SDK for .NET 10.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>sdk.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_PackNeoCompiler</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)../docs/sdk.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)Sdk/Sdk.*" Pack="true" PackagePath="Sdk/" />
+    <None Include="$(MSBuildThisFileDirectory)Neolang.props;$(MSBuildThisFileDirectory)Neolang.targets" Pack="true" PackagePath="Sdk/" />
+  </ItemGroup>
+  <Target Name="_PackNeoCompiler">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(TargetPath);$(ProjectDepsFilePath);$(ProjectRuntimeConfigFilePath);$(TargetDir)Neo.Compiler.dll;$(TargetDir)System.Reflection.MetadataLoadContext.dll"
+                              PackagePath="tools/$(TargetFramework)/" />
+    </ItemGroup>
+  </Target>
+</Project>

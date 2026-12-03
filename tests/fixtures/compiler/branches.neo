@@ -1,0 +1,7 @@
+module Logic;
+fun Score(input : i32) i32 {
+    var value : i32 = input;
+    value += 2;
+    if (value > 3) { return value; }
+    return 0;
+}

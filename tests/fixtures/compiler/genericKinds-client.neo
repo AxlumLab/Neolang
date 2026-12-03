@@ -1,0 +1,5 @@
+import Kinds;
+fun number() i32 { return zero<i32>(); }
+fun text() string { return reference("client"); }
+fun forwardValue<T : struct>() T { return zero<T>(); }
+fun forwardRef<T : class>(item : T) T { return reference<T>(item); }

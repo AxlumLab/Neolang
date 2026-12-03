@@ -1,0 +1,2 @@
+import System;
+fun invalid(x : Span<i32>) object { return x; }

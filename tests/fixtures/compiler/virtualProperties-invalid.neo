@@ -1,0 +1,3 @@
+class Base { virtual prop value : i32 }
+class Child : Base { final override prop value : i32 }
+class Extra : Child { override prop value : i32 }

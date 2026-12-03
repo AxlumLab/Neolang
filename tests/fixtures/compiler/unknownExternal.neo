@@ -1,0 +1,16 @@
+import Neo.Compiler.Tests
+import System.Collections.Generic
+fun guarded() i32 {
+    val text = LegacyReferenceFixture.Read()
+    if (text == null) { return 0 }
+    return text.Length
+}
+fun optional() string? { return LegacyReferenceFixture.Read() }
+fun widen(items : List<string>) IEnumerable<string?> { return items }
+fun guardedItems() string? {
+    val items = LegacyReferenceFixture.Items
+    if (items == null) { return null }
+    val item = items[0]
+    if (item == null) { return "missing" }
+    return item
+}

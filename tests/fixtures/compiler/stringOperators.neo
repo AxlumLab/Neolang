@@ -1,0 +1,7 @@
+fun Format(a : string, b : string) string {
+    var result = a + ":";
+    result += b;
+    if (a == b) { result += "="; }
+    if (a != b) { result += "!"; }
+    return result;
+}

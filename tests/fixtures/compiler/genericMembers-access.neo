@@ -1,0 +1,2 @@
+class Vault { private fun hidden<T>(value : T) T { return value; } }
+fun read() i32 { return new Vault().hidden(1); }

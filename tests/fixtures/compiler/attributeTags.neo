@@ -1,0 +1,5 @@
+import System;
+import Neo.Compiler.Tests;
+[MetadataTag("测试", Day = DayOfWeek.Friday, Enabled = true)]
+[MetadataTag("second")]
+class Tagged {}

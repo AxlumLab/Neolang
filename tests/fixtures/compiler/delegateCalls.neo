@@ -1,0 +1,8 @@
+import System;
+fun apply(callback : Func<i64,i64>, n : i32) i64 { return callback(n); }
+fun visit(callback : Action<i32>, n : i32) { var local = callback; local(n); }
+class Holder {
+    prop callback : Func<i32,i32>
+}
+fun fromProperty(holder : Holder, n : i32) i32 { return holder.callback(n); }
+fun fromFactory(factory : Func<Func<i32,i32>>, n : i32) i32 { return factory()(n); }

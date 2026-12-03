@@ -1,0 +1,3 @@
+import System;
+interface IUse { use<T : IDisposable>(value : T); }
+class Invalid : IUse { impl fun use<T>(value : T) {} }

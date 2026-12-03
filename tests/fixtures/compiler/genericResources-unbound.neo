@@ -1,0 +1,1 @@
+fun release<T>(item : T) { with item; }

@@ -1,0 +1,2 @@
+module Consumer;
+fun call(item : IMeter) i32 { return item.read(6) + item.reset(); }

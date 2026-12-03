@@ -1,0 +1,45 @@
+<Project>
+  <Import Project="$(MSBuildToolsPath)/Microsoft.Common.targets" />
+  <!-- Neo emits symbols inside the assembly and produces no standalone PDB. -->
+  <ItemGroup>
+    <DebugSymbolsProjectOutputGroupOutput Remove="@(DebugSymbolsProjectOutputGroupOutput)" />
+  </ItemGroup>
+
+  <Target Name="CreateManifestResourceNames">
+    <Error Condition="'@(EmbeddedResource)' != ''" Text="Neolang does not yet support embedded resources." />
+  </Target>
+
+  <Target Name="_PrepareNeoCompilation" DependsOnTargets="ResolveReferences">
+    <Error Condition="'$(TargetFramework)' != 'net10.0'" Text="The Neolang compiler currently targets net10.0." />
+    <Error Condition="'$(OutputType)' != 'Library' and '$(OutputType)' != 'Exe'" Text="Neolang projects support OutputType Library or Exe." />
+    <MSBuild Condition="'$(NeoCompilerPath)' == ''" Projects="$(NeoCompilerProject)" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=net10.0">
+      <Output TaskParameter="TargetOutputs" ItemName="_NeoCompiler" />
+    </MSBuild>
+    <PropertyGroup>
+      <_NeoArgsPath>$(IntermediateOutputPath)$(MSBuildProjectName).neo.args</_NeoArgsPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_NeoCompiler Include="$(NeoCompilerPath)" Condition="'$(NeoCompilerPath)' != ''" />
+      <_NeoArgs Include="--null-check;$(NeoNullCheck);-o" />
+      <_NeoArgs Include="@(IntermediateAssembly->'%(FullPath)')" />
+      <_NeoArgs Include="--embed-pdb" Condition="'$(DebugSymbols)' != 'false' and '$(DebugType)' != 'none' and ('$(Configuration)' == 'Debug' or '$(DebugType)' == 'embedded')" />
+      <_NeoArgs Include="--exe" Condition="'$(OutputType)' == 'Exe'" />
+      <_NeoArgs Include="@(ReferencePath->'--reference=%(FullPath)')" />
+      <_NeoArgs Include="@(Compile->'%(FullPath)')" />
+      <FileWrites Include="$(_NeoArgsPath)" />
+      <FileWrites Include="@(IntermediateAssembly->'%(RootDir)%(Directory)%(Filename).runtimeconfig.json')" Condition="'$(OutputType)' == 'Exe'" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_NeoArgsPath)" Lines="@(_NeoArgs)" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+  </Target>
+
+  <Target Name="CoreCompile" DependsOnTargets="_PrepareNeoCompilation"
+          Inputs="$(MSBuildAllProjects);$(_NeoArgsPath);@(Compile);@(ReferencePath);@(_NeoCompiler);@(_NeoCompiler->'%(RootDir)%(Directory)Neo.Compiler.dll')"
+          Outputs="@(IntermediateAssembly)">
+    <PropertyGroup>
+      <_NeoToolPath>@(_NeoCompiler)</_NeoToolPath>
+      <_NeoCommand Condition="'$(OS)' == 'Windows_NT'">dotnet "%NEO_COMPILER%" --args-file "%NEO_ARGS%"</_NeoCommand>
+      <_NeoCommand Condition="'$(OS)' != 'Windows_NT'">dotnet "$NEO_COMPILER" --args-file "$NEO_ARGS"</_NeoCommand>
+    </PropertyGroup>
+    <Exec Command="$(_NeoCommand)" EnvironmentVariables="NEO_COMPILER=$(_NeoToolPath);NEO_ARGS=$(_NeoArgsPath)" />
+  </Target>
+</Project>

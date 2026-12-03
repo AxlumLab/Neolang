@@ -1,0 +1,6 @@
+import System;
+class Resource : IDisposable {
+    var count : i32;
+    impl fun Dispose() { count += 1; }
+    fun Dispose() { count += 10; }
+}

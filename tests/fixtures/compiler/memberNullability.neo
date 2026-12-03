@@ -1,0 +1,20 @@
+import Neo.Compiler.Tests;
+import System.IO;
+import System.Collections.Generic;
+fun reset(writer : StringWriter) string {
+    writer.NewLine = null;
+    return writer.NewLine;
+}
+fun clear(items : List<string?>) string? {
+    items[0] = null;
+    return items[0];
+}
+fun clearNested(items : Dictionary<i32,List<string?> >) string? {
+    items[0][0] = null;
+    return items[0][0];
+}
+fun setFields(value : NullableMemberFixture) {
+    value.Optional = null;
+    value.Text = null;
+    NullableMemberFixture.Global = null;
+}

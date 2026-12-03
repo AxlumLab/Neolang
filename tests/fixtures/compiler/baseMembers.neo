@@ -1,0 +1,32 @@
+import System;
+
+class Parent {
+    protected var amount : i32 = 3;
+    virtual prop score : i32
+    protected virtual fun total(n : i32) i32 { return amount + n; }
+}
+
+class Middle : Parent {
+    protected override fun total(n : i32) i32 { return super.total(n) + 10; }
+}
+
+class Child : Middle {
+    protected var amount : i32 = 100;
+    protected override fun total(n : i32) i32 { return super.total(n) + 20; }
+    override prop score : i32 { get -> read(); set -> write(value) }
+    fun read() i32 { return super.score + 1; }
+    fun write(value : i32) { super.score = value * 2; }
+    fun run() i32 {
+        super.amount = 4;
+        score = 6;
+        return total(1) + score + amount;
+    }
+}
+
+class DetailedError : Exception {
+    ctor() : Exception("base") {}
+    override prop Message : string -> describe()
+    fun describe() string { return super.Message + "!"; }
+    fun copy() object { return super.MemberwiseClone(); }
+    override fun ToString() string { return super.ToString(); }
+}

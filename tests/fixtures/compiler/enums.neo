@@ -1,0 +1,5 @@
+module choices;
+enum Status : i16 { missing = -2, next, ready = 42, alias = ready }
+fun current() Status { return Status.ready; }
+fun available(value : Status) bool { return value == Status.alias; }
+fun boxed() object { return Status.ready; }

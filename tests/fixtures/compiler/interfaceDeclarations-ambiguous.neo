@@ -1,0 +1,4 @@
+interface A { read() : i32; }
+interface B { read() : i32; }
+interface Both : A, B {}
+fun read(item : Both) i32 { return item.read(); }

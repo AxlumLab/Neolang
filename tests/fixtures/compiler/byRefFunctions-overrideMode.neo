@@ -1,0 +1,6 @@
+class Base {
+    virtual fun setValue(out value : i32) { value = 1; }
+}
+class Child : Base {
+    override fun setValue(ref value : i32) { value = 2; }
+}

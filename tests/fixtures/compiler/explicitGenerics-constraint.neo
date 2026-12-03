@@ -1,0 +1,2 @@
+import System;
+fun bad() string? { return Enum.GetName<i32>(1); }

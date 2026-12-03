@@ -1,0 +1,11 @@
+import System.Collections.Generic
+
+fun viaLiteral(items : List<string?>) List<string> {
+    val copies = [items]
+    return copies[0]
+}
+
+fun viaChoice(first : List<string?>, second : List<string?>, chooseFirst : bool) List<string> {
+    val chosen = chooseFirst ? first : second
+    return chosen
+}

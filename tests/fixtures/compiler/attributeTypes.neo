@@ -1,0 +1,9 @@
+import System;
+import System.Collections.Generic;
+import Neo.Compiler.Tests;
+[Schema(typeof(Payload), ["名字", null], Types = [typeof(i32[,]), typeof(List<string>), null], Values = [42, "value", typeof(Payload), DayOfWeek.Wednesday, null], Days = [DayOfWeek.Friday])]
+enum Kind : i32 { one = 1 }
+[Schema(typeof(Kind), [], Types = [], Days = null)]
+class Payload {}
+fun elementType() Type { return typeof(Payload); }
+fun matrixType() Type { return typeof(i32?[,]); }

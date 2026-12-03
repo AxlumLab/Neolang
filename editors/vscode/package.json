@@ -1,0 +1,192 @@
+{
+  "name": "neo-language-client",
+  "displayName": "Neolang",
+  "description": "Connect VS Code to the Neolang language server",
+  "license": "MIT",
+  "publisher": "neolang",
+  "version": "0.1.9",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Local editing works. MSBuild project evaluation requires workspace trust."
+    }
+  },
+  "contributes": {
+    "breakpoints": [
+      {
+        "language": "neo"
+      }
+    ],
+    "languages": [
+      {
+        "id": "neo",
+        "extensions": [
+          ".neo"
+        ],
+        "aliases": [
+          "Neolang"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "title": "Neolang",
+      "properties": {
+        "neolang.serverPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional executable override. By default the extension runs its bundled .NET 10 language server."
+        },
+        "neolang.netcoredbgPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to netcoredbg. When empty, use the installed C# debugger or netcoredbg on PATH."
+        }
+      }
+    },
+    "grammars": [
+      {
+        "language": "neo",
+        "scopeName": "source.neo",
+        "path": "./syntaxes/neo.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "neolang.build",
+        "title": "Build Project",
+        "category": "Neolang",
+        "enablement": "isWorkspaceTrusted",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "neolang.run",
+        "title": "Run Project",
+        "category": "Neolang",
+        "enablement": "isWorkspaceTrusted",
+        "icon": "$(play)"
+      },
+      {
+        "command": "neolang.debug",
+        "title": "Debug Project",
+        "category": "Neolang",
+        "enablement": "isWorkspaceTrusted",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "neolang.showBuildLog",
+        "title": "Show Build Log",
+        "category": "Neolang"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "neolang.build",
+          "when": "(editorLangId == neo || resourceExtname == .neoproj)",
+          "group": "neolang@1"
+        },
+        {
+          "command": "neolang.run",
+          "when": "(editorLangId == neo || resourceExtname == .neoproj)",
+          "group": "neolang@2"
+        },
+        {
+          "command": "neolang.debug",
+          "when": "(editorLangId == neo || resourceExtname == .neoproj)",
+          "group": "neolang@3"
+        },
+        {
+          "command": "neolang.showBuildLog",
+          "when": "(editorLangId == neo || resourceExtname == .neoproj)",
+          "group": "neolang@4"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "neolang.build",
+          "when": "resourceExtname == .neoproj",
+          "group": "neolang@1"
+        },
+        {
+          "command": "neolang.run",
+          "when": "resourceExtname == .neoproj",
+          "group": "neolang@2"
+        },
+        {
+          "command": "neolang.debug",
+          "when": "resourceExtname == .neoproj",
+          "group": "neolang@3"
+        },
+        {
+          "command": "neolang.showBuildLog",
+          "when": "resourceExtname == .neoproj",
+          "group": "neolang@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "neolang.build",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "isWorkspaceTrusted && (editorLangId == neo || resourceExtname == .neoproj)"
+      },
+      {
+        "command": "neolang.run",
+        "key": "ctrl+f5",
+        "when": "isWorkspaceTrusted && (editorLangId == neo || resourceExtname == .neoproj) && !inDebugMode"
+      },
+      {
+        "command": "neolang.debug",
+        "key": "f5",
+        "when": "isWorkspaceTrusted && (editorLangId == neo || resourceExtname == .neoproj) && !inDebugMode && !debugConfigurationType"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "neolang",
+        "label": "Neolang (netcoredbg)",
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to a built Neolang executable DLL."
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "scripts": {
+    "vscode:prepublish": "dotnet publish ../../src/Neo.LanguageServer -c Release --no-self-contained -p:UseAppHost=false -o server"
+  },
+  "activationEvents": [
+    "onLanguage:neo",
+    "onStartupFinished",
+    "onDebugResolve:neolang"
+  ]
+}

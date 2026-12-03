@@ -1,0 +1,3 @@
+module app;
+fun parse() i32 { return 99; }
+fun run() i32 { return tools::left::parse() + tools::right::parse(); }

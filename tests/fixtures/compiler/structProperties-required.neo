@@ -1,0 +1,1 @@
+struct Label { prop name : string }

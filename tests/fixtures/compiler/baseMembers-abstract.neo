@@ -1,0 +1,4 @@
+import System.Collections.Generic;
+class Broken : Comparer<i32> {
+    override fun Compare(a : i32, b : i32) i32 { return super.Compare(a, b); }
+}

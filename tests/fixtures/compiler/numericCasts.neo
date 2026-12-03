@@ -1,0 +1,6 @@
+import System;
+fun low(x : i64) u8 { return cast<u8>(x); }
+fun extend(x : i32) u64 { return (u64)x; }
+fun truncate(x : f64) i32 { return cast<i32>(x); }
+fun toMoney(x : u64) Decimal { return cast<Decimal>(x); }
+fun fromMoney(x : Decimal) i64 { return cast<i64>(x); }
